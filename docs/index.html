@@ -80,7 +80,7 @@ footer{margin-top:50px;padding:30px 0 50px;border-top:1px solid var(--line);colo
 
 <nav class="toc"><div class="wrap">
   <a href="#stack">Stack</a><a href="#vfx">VFX</a><a href="#timing">Timing</a><a href="#runtime">Runtime</a><a href="#auras">Auras</a>
-  <a href="#rig">Animation rig</a><a href="#cardart">Card art</a><a href="#mechanics">Mechanics</a><a href="#codegen">Code gen</a>
+  <a href="#rig">Animation rig</a><a href="#cardart">Card art</a><a href="#mechanics">Mechanics</a><a href="#kouji">Kouji</a><a href="#codegen">Code gen</a>
   <a href="#tests">Tests</a><a href="#epochs">EpochLib</a><a href="#ship">Build &amp; ship</a><a href="#lessons">Lessons</a>
 </div></nav>
 
@@ -386,6 +386,29 @@ VfxKind.SlowFireball => Shot(VfxFamily.Fireball, <span class="s">"slow"</span>, 
     <tr><td><b>Threat tier</b></td><td>Enemies get a tier F–A from their intended damage; <i>Weak Spot</i> = ≤30% HP or Burn 5+. Read cards scale with it.</td></tr>
   </table></div>
   <p>Plus 13 relics, 6 potions, 4 co-op team cards, custom energy counter, shop and rest-site poses, unique Ancient dialogue and sound effects.</p>
+  <h3>Clearer keywords (v0.5.0)</h3>
+  <p>The five keyword tooltips were rewritten to be shorter, with the same rules. The Workshop's <i>How to play</i> image is drawn from that same tooltip text (<code>make_workshop_art.py --guide</code>), so the guide and the game can't drift apart.</p>
+  <figure><img src="media/how_to_play.jpg" alt="How to play RedHawk: Burn, Flight, Intercept, Simmer and Threat explained" loading="lazy" width="960" height="540"><figcaption>How to play RedHawk, generated from the in-game tooltips</figcaption></figure>
+</section>
+
+<!-- ============================================================ KOUJI -->
+<section id="kouji">
+  <h2>Kouji joins you (v0.5.0)</h2>
+  <p class="lede">Koya's mentor Kouji can now come along on <i>any</i> character's run, through a new event built the way the base game builds Byrdonis Nest.</p>
+  <div class="grid">
+    <figure><img src="media/kouji_event.jpg" alt="Kouji's Perch event: a small white bird glaring down from a broken lamp post at sunset" loading="lazy" width="640" height="486"><figcaption>Kouji's Perch: the event picture</figcaption></figure>
+    <figure><img src="media/kouji_shield.gif" alt="Kouji, Shield! card art: Kouji under a hex barrier dome, shots splashing off it" loading="lazy" width="250" height="190"><figcaption>Kouji, Shield! card art (hover loop)</figcaption></figure>
+  </div>
+  <h3>How the base game does a pet</h3>
+  <p>I decompiled the Byrdonis chain to copy its shape: an event (<code>ByrdonisNest</code>) puts a quest card in your deck, a rest site hatches it into a relic (<code>Byrdpip</code>) that spawns a pet creature at the start of every combat, and a card makes the pet act. The pet is a monster with 9999 HP, no moves and <code>IsInteractable = false</code>, so it can't be targeted.</p>
+  <h3>Kouji's version</h3>
+  <ul>
+    <li><b>Kouji's Perch</b> (<code>CustomEventModel</code>, no acts set, so it's shared by every act and character). <i>Take him along</i> gives the relic and the card; <i>Leave him be</i> gives +7 Max HP. Like Byrdonis Nest it never shows up if someone already has a pet (Byrdpip, Osty) or already has Kouji.</li>
+    <li><b>Kouji</b> (event relic): <code>AddsPet</code> / <code>SpawnsPets</code>, and <code>BeforeCombatStart</code> calls <code>PlayerCmd.AddPet&lt;KoujiPet&gt;</code>.</li>
+    <li><b>KoujiPet</b> (<code>CustomPetModel</code>): a small Godot scene with my side-view cut-out flipped to face the enemies and an idle bob. Like everything else, he's my art only placed, never redrawn.</li>
+    <li><b>Kouji, Shield!</b> (colorless, in the game's event card pool): 1 Energy, gain 30 Block (40 upgraded), Exhaust. Kouji throws up the same hex-dome barrier as the Kouji's Barrier relic.</li>
+  </ul>
+  <p>The numbers live in one pure class, <code>KoujiRules</code>, with tests written before the code. The event text is in Kouji's voice: "Lesson one: you're going to die out here. Lesson two: I can fix that. Probably."</p>
 </section>
 
 <!-- ============================================================ CODEGEN -->
@@ -400,7 +423,7 @@ VfxKind.SlowFireball => Shot(VfxFamily.Fireball, <span class="s">"slow"</span>, 
 <!-- ============================================================ TESTS -->
 <section id="tests">
   <h2>Tests</h2>
-  <p>Booting the game to check one number is slow, so every rule that can be pure is pure and tested: Burn decay and thresholds, Flight halving, Intercept, Simmer growth, threat tiers, which hurt animation to play, charge offsets, VFX timing, sheet cell/placement math, keyword parsing, sound picks. 190+ xUnit tests, written from the requirement first and then implemented.</p>
+  <p>Booting the game to check one number is slow, so every rule that can be pure is pure and tested: Burn decay and thresholds, Flight halving, Intercept, Simmer growth, threat tiers, which hurt animation to play, charge offsets, VFX timing, sheet cell/placement math, keyword parsing, sound picks, Kouji's event rules. 870+ xUnit test cases, written from the requirement first and then implemented.</p>
 <pre><code>[Fact]
 <span class="k">public void</span> Span_sheets_stretch_from_hero_to_target()
 {
