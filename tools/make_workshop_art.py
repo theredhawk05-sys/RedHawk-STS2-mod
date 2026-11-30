@@ -67,7 +67,7 @@ def framed(im, art, xy, size, border=(255, 160, 60)):
 
 
 def loc(file):
-    return json.load(open(os.path.join(LOC, file), encoding="utf-8"))
+    return json.loads(open(os.path.join(LOC, file), encoding="utf-8").read(), strict=False)
 
 
 def title_of(d, key): return d.get(f"REDHAWKMOD-{key.upper()}.title", key.replace("_", " ").title())
@@ -96,9 +96,9 @@ def hero(char):
 
 
 BUILDS = [
-    ("BURN", "burn_power", "Stack Burn, keep it from fading with Flight, then detonate it.", ["kindle", "flashover", "conflagration"]),
+    ("BURN", "burn_power", "Stack Burn: 5 makes them Scorched, 10 makes it spread.", ["kindle", "flashover", "conflagration"]),
     ("FLIGHT", "flight_power", "Hits are halved while you fly. Spend Flight as ammo.", ["fire_wings", "skyfall", "wings_form"]),
-    ("INTERCEPT", "fire_intercept_power", "Burn enemy attacks out of the air and set the attacker alight.", ["flame_screen", "wall_of_flame", "phoenix_rebirth"]),
+    ("INTERCEPT", "fire_intercept_power", "Halve enemy attacks and set the attacker alight.", ["flame_screen", "wall_of_flame", "phoenix_rebirth"]),
     ("SIMMER", "pilot_light_power", "Hold cards in hand: they grow every turn you keep them.", ["slow_fireball", "wrath_of_the_fireball", "five_hours"]),
     ("THREAT", "threat_scanner_power", "Read enemy intent tiers, find the Weak Spot, finish them.", ["gem_smash", "pick_your_moment", "final_gem"]),
 ]
