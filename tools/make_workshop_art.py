@@ -89,7 +89,7 @@ def preview(char):
 def hero(char):
     im = backdrop(1920, 1080, 5); paste_fit(im, char, (980, 60, 1880, 1060))
     text(im, (110, 170), "REDHAWK", font(TITLE, 230), GOLD)
-    text(im, (118, 430), "Koya Hidaki, the hero with wings of fire.", font(BOLD, 52))
+    text(im, (118, 430), "Koya Hidaki, the hero of wings and fire.", font(BOLD, 52))
     for i, s in enumerate(["A new playable character for Slay the Spire 2", "95 cards  •  13 relics  •  6 potions", "Five builds, original mechanics", "Co-op team cards, his own Ancient dialogue"]):
         text(im, (122, 540 + i * 78), "•  " + s, font(BODY, 44), CREAM, stroke=3, glow=False)
     save_under(im, os.path.join(OUT, "showcase", "01_redhawk.png"), 8_000_000)
