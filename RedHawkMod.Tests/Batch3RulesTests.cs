@@ -17,10 +17,11 @@ public class Batch3InterceptRulesTests
     public void ReturnedToSenderPerHit(int hits, int dmg) => Assert.Equal(dmg, InterceptRules.ReturnedDamage(hits, 3));
 
     [Theory]
-    [InlineData(80, 40)]
-    [InlineData(75, 37)]
+    [InlineData(80, 20)]   // Blue Inferno nerf 2026-11-30: 25% Max HP, was 50%
+    [InlineData(75, 18)]
+    [InlineData(3, 1)]
     [InlineData(1, 1)]     // always heals at least 1
-    public void PhoenixHealsHalfMaxHp(int maxHp, int heal) => Assert.Equal(heal, InterceptRules.PhoenixHeal(maxHp));
+    public void PhoenixHealsQuarterMaxHp(int maxHp, int heal) => Assert.Equal(heal, InterceptRules.PhoenixHeal(maxHp));
 
     [Fact]
     public void StatsRecordHitsAndDamage()

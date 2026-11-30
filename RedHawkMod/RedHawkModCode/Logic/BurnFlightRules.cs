@@ -165,7 +165,7 @@ public static class InterceptRules
 
     public static int ReturnedDamage(int hits, int perHit) => Math.Max(0, hits) * perHit;
 
-    public static int PhoenixHeal(int maxHp) => Math.Max(1, maxHp / 2);
+    public static int PhoenixHeal(int maxHp) => Math.Max(1, maxHp / 4);   // Blue Inferno: 25% Max HP
 
     public static bool IsAttacking(int intentDamage) => intentDamage > 0;
 }

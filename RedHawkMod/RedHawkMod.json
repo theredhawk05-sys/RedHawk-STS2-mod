@@ -3,7 +3,7 @@
   "name": "RedHawk",
   "author": "RedHawk",
   "description": "RedHawk, a new playable character built around Burn and Flight.",
-  "version": "v0.5.0",
+  "version": "v0.5.1",
   "min_game_version": "0.107.0",
   "has_pck": true,
   "has_dll": true,

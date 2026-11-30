@@ -215,3 +215,7 @@ Risks to check: a 0-damage hit may skip `AfterDamageReceived` (Melted Bullet wou
 - **Kouji, Shield!** (`KoujiShield`, Event card pool = colorless): 1 Energy Skill, gain 30 Block (+10 upgraded), Exhaust. Art: hex barrier dome (`scene_art.kouji_shield`); event picture `images/events/koujis_perch.png`; all made by `python tools/kouji_art.py`.
 - Numbers live in `Logic/KoujiRules.cs` (tests `KoujiRulesTests`).
 - Keyword tooltips rewritten shorter (static_hover_tips.json); same rules. Workshop guide image `workshop/showcase/12_how_to_play.png` (+ previews jpg) from those tooltips: `python tools/make_workshop_art.py --guide`.
+
+## 6v. Blue Inferno rework (2026-11-30, implemented, needs in-game verification)
+- User's call, it was too strong: now **Ethereal**, **lose 5 HP** to play (unblockable, like Bloodletting), revive heals **25%** Max HP (was 50%). Still Intercept 3, cost 3 (2 upgraded).
+- On the revive he **turns blue** for the rest of that combat: `Vfx/BlueInfernoTint.cs` puts a hue-shift shader (same math and numbers as `rh_sprite.hue_shift` with scene_art's blue_jacket / icy_eye / blue_wing) on the jacket + sleeve, eye and wing layers, fading in over 0.6 s; the Blue Inferno effect also replays at that moment. Layer pick in `Logic/BlueInfernoRules.cs` (tests `BlueInfernoRulesTests`). Preview: tools/out/blue_inferno_preview.png.

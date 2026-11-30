@@ -126,7 +126,7 @@
   "REDHAWKMOD-PYRE_GUARD.title": "Pyre Guard",
   "REDHAWKMOD-PYRE_GUARD.description": "Whenever you Intercept a hit, gain {Amount:diff()} Block.",
   "REDHAWKMOD-PHOENIX_REBIRTH.title": "Blue Inferno",
-  "REDHAWKMOD-PHOENIX_REBIRTH.description": "Once per combat, when you would die, heal to 50% HP and gain Intercept 3.",
+  "REDHAWKMOD-PHOENIX_REBIRTH.description": "Lose {HpLoss} HP.\nOnce per combat, when you would die, heal to 25% HP and gain Intercept 3.",
   "REDHAWKMOD-GATHERING_BLAST.title": "Second Sunrise",
   "REDHAWKMOD-GATHERING_BLAST.description": "Deal {Damage:diff()} damage to ALL enemies.\nSimmer {Simmer:diff()}.",
   "REDHAWKMOD-PRESSURE_WAVE.title": "Pressure Wave",

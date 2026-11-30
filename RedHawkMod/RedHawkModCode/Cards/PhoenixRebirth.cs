@@ -14,13 +14,18 @@ namespace RedHawkMod.RedHawkModCode.Cards;
 
 public sealed class PhoenixRebirth() : RedHawkModCard(3, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Ethereal];
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DynamicVar("Amount", 1m)
+        new DynamicVar("Amount", 1m),
+        new HpLossVar(BlueInfernoRules.HpLoss)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         RedHawkVfx.Spawn(VfxKind.PhoenixRebirth, Owner.Creature, Owner.Creature);
+        await CreatureCmd.Damage(choiceContext, Owner.Creature, DynamicVars.HpLoss.BaseValue,
+            ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move, this, cardPlay);
         await PowerCmd.Apply<PhoenixRebirthPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
     }
 

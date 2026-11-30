@@ -2,7 +2,7 @@
   "title": "RedHawk [TEST BUILD - friends only]",
   "description": "[b]Private test build of RedHawk for friends.[/b] This is where new versions get tried out before they go to the public RedHawk mod. Expect bugs and unfinished stuff, and please tell me about anything that breaks or feels off.\n\n[b]Only subscribe to ONE of the two RedHawk items[/b] (this test build OR the public one), not both. They are the same mod, so the game will only load one of them.\n\nRequires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3847704961]EpochLib[/url].",
   "visibility": "friends_only",
-  "changeNote": "TEST v0.5.0: Kouji's Perch event + Kouji pet + Kouji, Shield!, new keyword tooltips.",
+  "changeNote": "TEST v0.5.1: Blue Inferno nerf (Ethereal, lose 5 HP, 25% revive) + RedHawk turns blue on revive.",
   "tags": [],
   "dependencies": [
     3737335127,

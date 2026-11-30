@@ -127,3 +127,9 @@ Fights that felt bad:
 - [ ] Event never appears with Byrdpip/Osty or a second time
 - [ ] Co-op: Kouji spawns for the right player
 - [ ] New keyword tooltips read well and fit their boxes
+
+## Blue Inferno rework
+- [ ] Card shows Ethereal and "Lose 5 HP"; playing it costs 5 HP even through Block
+- [ ] Unplayed at end of turn, it exhausts (Ethereal)
+- [ ] Dying with the power: heal to 25% Max HP, Intercept 3, Blue Inferno effect replays
+- [ ] He turns blue (jacket, sleeves, eye, wings) and stays blue in every pose until the fight ends; red again next fight
