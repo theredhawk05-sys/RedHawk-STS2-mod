@@ -1,0 +1,11 @@
+# build output
+bin/
+obj/
+*.pck
+# Godot cache and imports
+.godot/
+*.import
+# generated, rebuild with: python tools/anim_art.py
+RedHawkMod/RedHawkMod/images/card_anim/
+tools/out/
+__pycache__/

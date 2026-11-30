@@ -1,0 +1,11 @@
+﻿{
+  "title": "EpochLib - Unlock Challenges for Modded Characters",
+  "description": "A library for mod creators: give your character its own unlock challenges.\n\nList your epochs and EpochLib locks their cards, relics and potions, tracks the challenges, announces unlocks and shows everything on a Mod Unlocks screen on the main menu.\n\nChallenges: runs, wins, ascension wins, elite kills, boss kills, and custom counters from your own code.\n\n[b]Players:[/b] subscribe if a mod you use requires it. On its own it adds nothing.\n\n[b]Creators:[/b] the guide is README.md in this item's download folder (steamapps/workshop/content/2868840/3847704961). Reference EpochLib.dll without copying it, add {\"id\": \"EpochLib\", \"min_version\": \"0.1.0\"} to your manifest dependencies, then call Epochs.Register(...) from your mod initializer.\n\nRules: unlocks apply from the next run; co-op runs have everything unlocked so all players see the same pools.\n\nEarly release (v0.1.1). Please report problems in the comments.",
+  "visibility": "public",
+  "changeNote": "v0.1.1: the dev console unlock all / unlock epochs command now also unlocks mod epochs.",
+  "tags": [
+    "Tools & APIs"
+  ],
+  "dependencies": [],
+  "contentDescriptors": []
+}

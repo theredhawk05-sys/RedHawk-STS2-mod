@@ -1,0 +1,16 @@
+{
+  "REDHAWKMOD-RED_HAWK.title": "RedHawk",
+  "REDHAWKMOD-RED_HAWK.titleObject": "RedHawk",
+  "REDHAWKMOD-RED_HAWK.description": "Classic middle child. Basically invisible at home. Then an old man fell out of the sky, grabbed his hand and burst into flames.",
+  "REDHAWKMOD-RED_HAWK.pronounObject": "him",
+  "REDHAWKMOD-RED_HAWK.possessiveAdjective": "his",
+  "REDHAWKMOD-RED_HAWK.pronounPossessive": "his",
+  "REDHAWKMOD-RED_HAWK.pronounSubject": "he",
+  "REDHAWKMOD-RED_HAWK.goldMonologue": "100 golden coins? I'd fight a dragon for that. ...I HAVE fought a dragon for that.",
+  "REDHAWKMOD-RED_HAWK.eventDeathPrevention": "No matter how many times I fall down... I'll keep pushing. Even if it hurts.",
+  "REDHAWKMOD-RED_HAWK.aromaPrinciple": "Ramen. Mom made ramen. YUM.",
+  "REDHAWKMOD-RED_HAWK.cardsModifierTitle": "RedHawk Cards",
+  "REDHAWKMOD-RED_HAWK.cardsModifierDescription": "Fire cards from RedHawk will now appear in the card pool.",
+  "REDHAWKMOD-RED_HAWK.banter.alive.endTurnPing": "Ready when you are.",
+  "REDHAWKMOD-RED_HAWK.banter.dead.endTurnPing": "..."
+}

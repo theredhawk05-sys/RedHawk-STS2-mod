@@ -1,0 +1,2204 @@
+{
+ "ankokus_shadow": {
+  "kind": "AnkokusShadow",
+  "layers": [
+   {
+    "file": "ankokus_shadow_hero.png",
+    "anchor": "Hero",
+    "frames": 31,
+    "cols": 6,
+    "w": 96,
+    "h": 96,
+    "ox": 80,
+    "oy": 160,
+    "ppu": 1.6
+   },
+   {
+    "file": "ankokus_shadow_span.png",
+    "anchor": "Span",
+    "frames": 31,
+    "cols": 6,
+    "w": 260,
+    "h": 110,
+    "ox": 90,
+    "oy": 110,
+    "ppu": 1.0
+   },
+   {
+    "file": "ankokus_shadow_foe.png",
+    "anchor": "Foe",
+    "frames": 31,
+    "cols": 6,
+    "w": 216,
+    "h": 264,
+    "ox": 240,
+    "oy": 30,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "apex_predator": {
+  "kind": "ApexPredator",
+  "layers": [
+   {
+    "file": "apex_predator_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 220,
+    "h": 242,
+    "ox": 40,
+    "oy": 20,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "ascendant": {
+  "kind": "Ascendant",
+  "layers": [
+   {
+    "file": "ascendant_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 140,
+    "h": 370,
+    "ox": 40,
+    "oy": -130,
+    "ppu": 1.0
+   }
+  ]
+ },
+ "backdraft": {
+  "kind": "Backdraft",
+  "layers": [
+   {
+    "file": "backdraft_foe.png",
+    "anchor": "Foe",
+    "frames": 30,
+    "cols": 6,
+    "w": 216,
+    "h": 204,
+    "ox": 240,
+    "oy": 60,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "banked_strike": {
+  "kind": "BankedStrike",
+  "layers": [
+   {
+    "file": "banked_strike_hero.png",
+    "anchor": "Hero",
+    "frames": 26,
+    "cols": 6,
+    "w": 96,
+    "h": 80,
+    "ox": 80,
+    "oy": 165,
+    "ppu": 1.6
+   },
+   {
+    "file": "banked_strike_span.png",
+    "anchor": "Span",
+    "frames": 26,
+    "cols": 6,
+    "w": 320,
+    "h": 180,
+    "ox": 50,
+    "oy": 80,
+    "ppu": 1.0
+   },
+   {
+    "file": "banked_strike_foe.png",
+    "anchor": "Foe",
+    "frames": 26,
+    "cols": 6,
+    "w": 242,
+    "h": 264,
+    "ox": 220,
+    "oy": 20,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "blaze_net": {
+  "kind": "BlazeNet",
+  "layers": [
+   {
+    "file": "blaze_net_span.png",
+    "anchor": "Span",
+    "frames": 28,
+    "cols": 6,
+    "w": 260,
+    "h": 104,
+    "ox": 120,
+    "oy": 120,
+    "ppu": 1.3
+   },
+   {
+    "file": "blaze_net_foe.png",
+    "anchor": "Foe",
+    "frames": 28,
+    "cols": 6,
+    "w": 160,
+    "h": 160,
+    "ox": 280,
+    "oy": 100,
+    "ppu": 1.6
+   }
+  ]
+ },
+ "bullet_burn": {
+  "kind": "BulletBurn",
+  "layers": [
+   {
+    "file": "bullet_burn_foe.png",
+    "anchor": "Foe",
+    "frames": 27,
+    "cols": 6,
+    "w": 187,
+    "h": 143,
+    "ox": 350,
+    "oy": 80,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "cinder_aura": {
+  "kind": "CinderAura",
+  "layers": [
+   {
+    "file": "cinder_aura_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 198,
+    "h": 165,
+    "ox": 20,
+    "oy": 100,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "cinder_toss": {
+  "kind": "CinderToss",
+  "layers": [
+   {
+    "file": "cinder_toss_hero.png",
+    "anchor": "Hero",
+    "frames": 32,
+    "cols": 6,
+    "w": 80,
+    "h": 80,
+    "ox": 90,
+    "oy": 160,
+    "ppu": 1.6
+   },
+   {
+    "file": "cinder_toss_span.png",
+    "anchor": "Span",
+    "frames": 32,
+    "cols": 6,
+    "w": 270,
+    "h": 180,
+    "ox": 90,
+    "oy": 30,
+    "ppu": 1.0
+   },
+   {
+    "file": "cinder_toss_foe.png",
+    "anchor": "Foe",
+    "frames": 32,
+    "cols": 6,
+    "w": 182,
+    "h": 208,
+    "ox": 260,
+    "oy": 70,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "cinder_wall": {
+  "kind": "CinderWall",
+  "layers": [
+   {
+    "file": "cinder_wall_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 108,
+    "h": 192,
+    "ox": 110,
+    "oy": 90,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "conflagration": {
+  "kind": "Conflagration",
+  "layers": [
+   {
+    "file": "conflagration_foe.png",
+    "anchor": "Foe",
+    "frames": 30,
+    "cols": 6,
+    "w": 260,
+    "h": 310,
+    "ox": 200,
+    "oy": -40,
+    "ppu": 1.0
+   }
+  ]
+ },
+ "cover_fire": {
+  "kind": "CoverFire",
+  "layers": [
+   {
+    "file": "cover_fire_foe.png",
+    "anchor": "Foe",
+    "frames": 28,
+    "cols": 6,
+    "w": 198,
+    "h": 154,
+    "ox": 240,
+    "oy": -20,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "crack_the_gem": {
+  "kind": "CrackTheGem",
+  "layers": [
+   {
+    "file": "crack_the_gem_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 96,
+    "h": 80,
+    "ox": 90,
+    "oy": 160,
+    "ppu": 1.6
+   },
+   {
+    "file": "crack_the_gem_foe.png",
+    "anchor": "Foe",
+    "frames": 30,
+    "cols": 6,
+    "w": 216,
+    "h": 240,
+    "ox": 240,
+    "oy": 40,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "deep_focus": {
+  "kind": "DeepFocus",
+  "layers": [
+   {
+    "file": "deep_focus_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 264,
+    "h": 300,
+    "ox": 0,
+    "oy": 10,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "detonate": {
+  "kind": "Detonate",
+  "layers": [
+   {
+    "file": "detonate_hero.png",
+    "anchor": "Hero",
+    "frames": 26,
+    "cols": 6,
+    "w": 80,
+    "h": 80,
+    "ox": 85,
+    "oy": 165,
+    "ppu": 1.6
+   },
+   {
+    "file": "detonate_foe.png",
+    "anchor": "Foe",
+    "frames": 26,
+    "cols": 6,
+    "w": 242,
+    "h": 253,
+    "ox": 220,
+    "oy": 30,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "dive": {
+  "kind": "Dive",
+  "layers": [
+   {
+    "file": "dive_span.png",
+    "anchor": "Span",
+    "frames": 18,
+    "cols": 6,
+    "w": 300,
+    "h": 230,
+    "ox": 70,
+    "oy": -10,
+    "ppu": 1.0
+   },
+   {
+    "file": "dive_foe.png",
+    "anchor": "Foe",
+    "frames": 18,
+    "cols": 6,
+    "w": 264,
+    "h": 240,
+    "ox": 220,
+    "oy": 60,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "ember_storm": {
+  "kind": "EmberStorm",
+  "layers": [
+   {
+    "file": "ember_storm_span.png",
+    "anchor": "Span",
+    "frames": 30,
+    "cols": 6,
+    "w": 270,
+    "h": 140,
+    "ox": 90,
+    "oy": 50,
+    "ppu": 1.0
+   },
+   {
+    "file": "ember_storm_foe.png",
+    "anchor": "Foe",
+    "frames": 30,
+    "cols": 6,
+    "w": 156,
+    "h": 247,
+    "ox": 270,
+    "oy": 50,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "everburn": {
+  "kind": "Everburn",
+  "layers": [
+   {
+    "file": "everburn_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 234,
+    "h": 247,
+    "ox": 20,
+    "oy": 60,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "fan_the_flames": {
+  "kind": "FanTheFlames",
+  "layers": [
+   {
+    "file": "fan_the_flames_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 96,
+    "h": 96,
+    "ox": 80,
+    "oy": 160,
+    "ppu": 1.6
+   },
+   {
+    "file": "fan_the_flames_span.png",
+    "anchor": "Span",
+    "frames": 30,
+    "cols": 6,
+    "w": 290,
+    "h": 140,
+    "ox": 60,
+    "oy": 90,
+    "ppu": 1.0
+   },
+   {
+    "file": "fan_the_flames_foe.png",
+    "anchor": "Foe",
+    "frames": 30,
+    "cols": 6,
+    "w": 192,
+    "h": 252,
+    "ox": 260,
+    "oy": 30,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "feather_dart": {
+  "kind": "FeatherDart",
+  "layers": [
+   {
+    "file": "feather_dart_hero.png",
+    "anchor": "Hero",
+    "frames": 24,
+    "cols": 6,
+    "w": 80,
+    "h": 96,
+    "ox": 90,
+    "oy": 150,
+    "ppu": 1.6
+   },
+   {
+    "file": "feather_dart_span.png",
+    "anchor": "Span",
+    "frames": 24,
+    "cols": 6,
+    "w": 280,
+    "h": 80,
+    "ox": 60,
+    "oy": 130,
+    "ppu": 1.0
+   },
+   {
+    "file": "feather_dart_foe.png",
+    "anchor": "Foe",
+    "frames": 24,
+    "cols": 6,
+    "w": 135,
+    "h": 150,
+    "ox": 270,
+    "oy": 100,
+    "ppu": 1.5
+   }
+  ]
+ },
+ "final_gem": {
+  "kind": "FinalGem",
+  "layers": [
+   {
+    "file": "final_gem_span.png",
+    "anchor": "Span",
+    "frames": 32,
+    "cols": 6,
+    "w": 290,
+    "h": 200,
+    "ox": 80,
+    "oy": 10,
+    "ppu": 1.0
+   },
+   {
+    "file": "final_gem_foe.png",
+    "anchor": "Foe",
+    "frames": 32,
+    "cols": 6,
+    "w": 234,
+    "h": 286,
+    "ox": 240,
+    "oy": 40,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "fire_wings": {
+  "kind": "FlightGain",
+  "layers": [
+   {
+    "file": "fire_wings_hero.png",
+    "anchor": "Hero",
+    "frames": 24,
+    "cols": 6,
+    "w": 264,
+    "h": 275,
+    "ox": -10,
+    "oy": -20,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "fireball": {
+  "kind": "Fireball",
+  "layers": [
+   {
+    "file": "fireball_hero.png",
+    "anchor": "Hero",
+    "frames": 24,
+    "cols": 6,
+    "w": 96,
+    "h": 96,
+    "ox": 80,
+    "oy": 160,
+    "ppu": 1.6
+   },
+   {
+    "file": "fireball_span.png",
+    "anchor": "Span",
+    "frames": 24,
+    "cols": 6,
+    "w": 300,
+    "h": 80,
+    "ox": 40,
+    "oy": 140,
+    "ppu": 1.0
+   },
+   {
+    "file": "fireball_foe.png",
+    "anchor": "Foe",
+    "frames": 24,
+    "cols": 6,
+    "w": 192,
+    "h": 216,
+    "ox": 250,
+    "oy": 80,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "five_hours": {
+  "kind": "FiveHours",
+  "layers": [
+   {
+    "file": "five_hours_foe.png",
+    "anchor": "Foe",
+    "frames": 28,
+    "cols": 6,
+    "w": 198,
+    "h": 220,
+    "ox": 240,
+    "oy": 50,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "flame_orbs": {
+  "kind": "FlameOrbs",
+  "layers": [
+   {
+    "file": "flame_orbs_hero.png",
+    "anchor": "Hero",
+    "frames": 34,
+    "cols": 6,
+    "w": 128,
+    "h": 128,
+    "ox": 80,
+    "oy": 150,
+    "ppu": 1.6
+   },
+   {
+    "file": "flame_orbs_span.png",
+    "anchor": "Span",
+    "frames": 34,
+    "cols": 6,
+    "w": 280,
+    "h": 110,
+    "ox": 80,
+    "oy": 110,
+    "ppu": 1.0
+   },
+   {
+    "file": "flame_orbs_foe.png",
+    "anchor": "Foe",
+    "frames": 34,
+    "cols": 6,
+    "w": 182,
+    "h": 208,
+    "ox": 260,
+    "oy": 80,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "flame_screen": {
+  "kind": "FlameScreen",
+  "layers": [
+   {
+    "file": "flame_screen_foe.png",
+    "anchor": "Foe",
+    "frames": 28,
+    "cols": 6,
+    "w": 176,
+    "h": 176,
+    "ox": 320,
+    "oy": 90,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "flame_shield": {
+  "kind": "FlameShield",
+  "layers": [
+   {
+    "file": "flame_shield_hero.png",
+    "anchor": "Hero",
+    "frames": 24,
+    "cols": 6,
+    "w": 253,
+    "h": 165,
+    "ox": 90,
+    "oy": 80,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "flashover": {
+  "kind": "Flashover",
+  "layers": [
+   {
+    "file": "flashover_foe.png",
+    "anchor": "Foe",
+    "frames": 30,
+    "cols": 6,
+    "w": 192,
+    "h": 264,
+    "ox": 250,
+    "oy": 30,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "flashpoint": {
+  "kind": "Flashpoint",
+  "layers": [
+   {
+    "file": "flashpoint_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 180,
+    "h": 228,
+    "ox": 40,
+    "oy": 30,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "full_scan": {
+  "kind": "FullScan",
+  "layers": [
+   {
+    "file": "full_scan_dark.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 82,
+    "h": 56,
+    "ox": -300,
+    "oy": -200,
+    "ppu": 0.08
+   },
+   {
+    "file": "full_scan_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 300,
+    "h": 260,
+    "ox": -40,
+    "oy": 0,
+    "ppu": 1.0
+   },
+   {
+    "file": "full_scan_foe.png",
+    "anchor": "Foe",
+    "frames": 30,
+    "cols": 6,
+    "w": 208,
+    "h": 260,
+    "ox": 250,
+    "oy": 50,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "gathering_blast": {
+  "kind": "GatheringBlast",
+  "layers": [
+   {
+    "file": "gathering_blast_hero.png",
+    "anchor": "Hero",
+    "frames": 31,
+    "cols": 6,
+    "w": 168,
+    "h": 168,
+    "ox": 50,
+    "oy": 130,
+    "ppu": 1.4
+   },
+   {
+    "file": "gathering_blast_span.png",
+    "anchor": "Span",
+    "frames": 31,
+    "cols": 6,
+    "w": 280,
+    "h": 100,
+    "ox": 80,
+    "oy": 120,
+    "ppu": 1.0
+   },
+   {
+    "file": "gathering_blast_foe.png",
+    "anchor": "Foe",
+    "frames": 31,
+    "cols": 6,
+    "w": 320,
+    "h": 264,
+    "ox": 130,
+    "oy": -40,
+    "ppu": 0.8
+   }
+  ]
+ },
+ "gem_smash": {
+  "kind": "GemSmash",
+  "layers": [
+   {
+    "file": "gem_smash_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 80,
+    "h": 80,
+    "ox": 85,
+    "oy": 165,
+    "ppu": 1.6
+   },
+   {
+    "file": "gem_smash_span.png",
+    "anchor": "Span",
+    "frames": 28,
+    "cols": 6,
+    "w": 330,
+    "h": 120,
+    "ox": 40,
+    "oy": 100,
+    "ppu": 1.0
+   },
+   {
+    "file": "gem_smash_foe.png",
+    "anchor": "Foe",
+    "frames": 28,
+    "cols": 6,
+    "w": 253,
+    "h": 264,
+    "ox": 220,
+    "oy": 20,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "hawks_eye": {
+  "kind": "HawksEye",
+  "layers": [
+   {
+    "file": "hawks_eye_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 330,
+    "h": 200,
+    "ox": 90,
+    "oy": 20,
+    "ppu": 1.0
+   }
+  ]
+ },
+ "heat_haze": {
+  "kind": "HeatHaze",
+  "layers": [
+   {
+    "file": "heat_haze_foe.png",
+    "anchor": "Foe",
+    "frames": 30,
+    "cols": 6,
+    "w": 192,
+    "h": 240,
+    "ox": 250,
+    "oy": 50,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "hold_the_flame": {
+  "kind": "HoldTheFlame",
+  "layers": [
+   {
+    "file": "hold_the_flame_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 169,
+    "h": 156,
+    "ox": 50,
+    "oy": 130,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "ignite": {
+  "kind": "Ignite",
+  "layers": [
+   {
+    "file": "ignite_hero.png",
+    "anchor": "Hero",
+    "frames": 27,
+    "cols": 6,
+    "w": 96,
+    "h": 96,
+    "ox": 80,
+    "oy": 160,
+    "ppu": 1.6
+   },
+   {
+    "file": "ignite_span.png",
+    "anchor": "Span",
+    "frames": 27,
+    "cols": 6,
+    "w": 260,
+    "h": 100,
+    "ox": 90,
+    "oy": 120,
+    "ppu": 1.0
+   },
+   {
+    "file": "ignite_foe.png",
+    "anchor": "Foe",
+    "frames": 27,
+    "cols": 6,
+    "w": 168,
+    "h": 210,
+    "ox": 270,
+    "oy": 80,
+    "ppu": 1.4
+   }
+  ]
+ },
+ "kindle": {
+  "kind": "Kindle",
+  "layers": [
+   {
+    "file": "kindle_hero.png",
+    "anchor": "Hero",
+    "frames": 27,
+    "cols": 6,
+    "w": 195,
+    "h": 156,
+    "ox": 20,
+    "oy": 70,
+    "ppu": 1.3
+   },
+   {
+    "file": "kindle_span.png",
+    "anchor": "Span",
+    "frames": 27,
+    "cols": 6,
+    "w": 220,
+    "h": 100,
+    "ox": 130,
+    "oy": 80,
+    "ppu": 1.0
+   },
+   {
+    "file": "kindle_foe.png",
+    "anchor": "Foe",
+    "frames": 27,
+    "cols": 6,
+    "w": 168,
+    "h": 210,
+    "ox": 270,
+    "oy": 70,
+    "ppu": 1.4
+   }
+  ]
+ },
+ "koujis_lesson": {
+  "kind": "KoujisLesson",
+  "layers": [
+   {
+    "file": "koujis_lesson_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 220,
+    "h": 220,
+    "ox": 20,
+    "oy": 40,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "koujis_tip": {
+  "kind": "KoujisTip",
+  "layers": [
+   {
+    "file": "koujis_tip_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 238,
+    "h": 294,
+    "ox": 30,
+    "oy": 30,
+    "ppu": 1.4
+   }
+  ]
+ },
+ "lift_off": {
+  "kind": "LiftOff",
+  "layers": [
+   {
+    "file": "lift_off_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 264,
+    "h": 286,
+    "ox": -10,
+    "oy": -10,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "lingering_flame": {
+  "kind": "LingeringFlame",
+  "layers": [
+   {
+    "file": "lingering_flame_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 198,
+    "h": 242,
+    "ox": 20,
+    "oy": 20,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "mark_the_weak_spot": {
+  "kind": "MarkTheWeakSpot",
+  "layers": [
+   {
+    "file": "mark_the_weak_spot_foe.png",
+    "anchor": "Foe",
+    "frames": 30,
+    "cols": 6,
+    "w": 182,
+    "h": 195,
+    "ox": 260,
+    "oy": 50,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "masters_eye": {
+  "kind": "MastersEye",
+  "layers": [
+   {
+    "file": "masters_eye_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 250,
+    "h": 220,
+    "ox": 60,
+    "oy": 30,
+    "ppu": 1.0
+   }
+  ]
+ },
+ "masters_flame": {
+  "kind": "MastersFlame",
+  "layers": [
+   {
+    "file": "masters_flame_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 240,
+    "h": 250,
+    "ox": -10,
+    "oy": 0,
+    "ppu": 1.0
+   }
+  ]
+ },
+ "meditation": {
+  "kind": "Meditation",
+  "layers": [
+   {
+    "file": "meditation_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 340,
+    "h": 280,
+    "ox": -60,
+    "oy": 20,
+    "ppu": 1.0
+   }
+  ]
+ },
+ "meltdown": {
+  "kind": "Meltdown",
+  "layers": [
+   {
+    "file": "meltdown_foe.png",
+    "anchor": "Foe",
+    "frames": 36,
+    "cols": 6,
+    "w": 264,
+    "h": 275,
+    "ox": 210,
+    "oy": 10,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "mirror_flame": {
+  "kind": "MirrorFlame",
+  "layers": [
+   {
+    "file": "mirror_flame_foe.png",
+    "anchor": "Foe",
+    "frames": 28,
+    "cols": 6,
+    "w": 250,
+    "h": 180,
+    "ox": 300,
+    "oy": 50,
+    "ppu": 1.0
+   }
+  ]
+ },
+ "order_of_the_aviators": {
+  "kind": "OrderOfTheAviators",
+  "layers": [
+   {
+    "file": "order_of_the_aviators_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 204,
+    "h": 216,
+    "ox": 30,
+    "oy": 20,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "patient_flame": {
+  "kind": "PatientFlame",
+  "layers": [
+   {
+    "file": "patient_flame_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 220,
+    "h": 198,
+    "ox": 10,
+    "oy": 40,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "phoenix_embers": {
+  "kind": "PhoenixEmbers",
+  "layers": [
+   {
+    "file": "phoenix_embers_foe.png",
+    "anchor": "Foe",
+    "frames": 30,
+    "cols": 6,
+    "w": 240,
+    "h": 220,
+    "ox": 210,
+    "oy": 20,
+    "ppu": 1.0
+   }
+  ]
+ },
+ "phoenix_rebirth": {
+  "kind": "PhoenixRebirth",
+  "layers": [
+   {
+    "file": "phoenix_rebirth_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 374,
+    "h": 286,
+    "ox": -60,
+    "oy": 0,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "pick_your_moment": {
+  "kind": "PickYourMoment",
+  "layers": [
+   {
+    "file": "pick_your_moment_foe.png",
+    "anchor": "Foe",
+    "frames": 28,
+    "cols": 6,
+    "w": 260,
+    "h": 260,
+    "ox": 240,
+    "oy": 50,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "pilot_light": {
+  "kind": "PilotLight",
+  "layers": [
+   {
+    "file": "pilot_light_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 143,
+    "h": 130,
+    "ox": 70,
+    "oy": 100,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "pinion_barrage": {
+  "kind": "PinionBarrage",
+  "layers": [
+   {
+    "file": "pinion_barrage_hero.png",
+    "anchor": "Hero",
+    "frames": 24,
+    "cols": 6,
+    "w": 182,
+    "h": 156,
+    "ox": 40,
+    "oy": 70,
+    "ppu": 1.3
+   },
+   {
+    "file": "pinion_barrage_span.png",
+    "anchor": "Span",
+    "frames": 24,
+    "cols": 6,
+    "w": 270,
+    "h": 150,
+    "ox": 80,
+    "oy": 40,
+    "ppu": 1.0
+   },
+   {
+    "file": "pinion_barrage_foe.png",
+    "anchor": "Foe",
+    "frames": 24,
+    "cols": 6,
+    "w": 182,
+    "h": 168,
+    "ox": 260,
+    "oy": 90,
+    "ppu": 1.4
+   }
+  ]
+ },
+ "pressure_wave": {
+  "kind": "PressureWave",
+  "layers": [
+   {
+    "file": "pressure_wave_hero.png",
+    "anchor": "Hero",
+    "frames": 29,
+    "cols": 6,
+    "w": 169,
+    "h": 169,
+    "ox": 45,
+    "oy": 125,
+    "ppu": 1.3
+   },
+   {
+    "file": "pressure_wave_span.png",
+    "anchor": "Span",
+    "frames": 29,
+    "cols": 6,
+    "w": 234,
+    "h": 207,
+    "ox": 60,
+    "oy": 60,
+    "ppu": 0.9
+   },
+   {
+    "file": "pressure_wave_foe.png",
+    "anchor": "Foe",
+    "frames": 29,
+    "cols": 6,
+    "w": 240,
+    "h": 260,
+    "ox": 210,
+    "oy": 20,
+    "ppu": 1.0
+   }
+  ]
+ },
+ "pyre_guard": {
+  "kind": "PyreGuard",
+  "layers": [
+   {
+    "file": "pyre_guard_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 132,
+    "h": 231,
+    "ox": 100,
+    "oy": 40,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "rallying_flame": {
+  "kind": "RallyingFlame",
+  "layers": [
+   {
+    "file": "rallying_flame_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 140,
+    "h": 168,
+    "ox": 60,
+    "oy": 90,
+    "ppu": 1.4
+   },
+   {
+    "file": "rallying_flame_foe.png",
+    "anchor": "Foe",
+    "frames": 30,
+    "cols": 6,
+    "w": 168,
+    "h": 168,
+    "ox": 270,
+    "oy": 100,
+    "ppu": 1.4
+   }
+  ]
+ },
+ "retaliate": {
+  "kind": "Retaliate",
+  "layers": [
+   {
+    "file": "retaliate_hero.png",
+    "anchor": "Hero",
+    "frames": 26,
+    "cols": 6,
+    "w": 140,
+    "h": 140,
+    "ox": 60,
+    "oy": 140,
+    "ppu": 1.4
+   },
+   {
+    "file": "retaliate_span.png",
+    "anchor": "Span",
+    "frames": 26,
+    "cols": 6,
+    "w": 260,
+    "h": 120,
+    "ox": 90,
+    "oy": 100,
+    "ppu": 1.0
+   },
+   {
+    "file": "retaliate_foe.png",
+    "anchor": "Foe",
+    "frames": 26,
+    "cols": 6,
+    "w": 192,
+    "h": 204,
+    "ox": 250,
+    "oy": 60,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "returned_to_sender": {
+  "kind": "ReturnedToSender",
+  "layers": [
+   {
+    "file": "returned_to_sender_hero.png",
+    "anchor": "Hero",
+    "frames": 26,
+    "cols": 6,
+    "w": 105,
+    "h": 105,
+    "ox": 75,
+    "oy": 160,
+    "ppu": 1.5
+   },
+   {
+    "file": "returned_to_sender_span.png",
+    "anchor": "Span",
+    "frames": 26,
+    "cols": 6,
+    "w": 260,
+    "h": 130,
+    "ox": 90,
+    "oy": 90,
+    "ppu": 1.0
+   },
+   {
+    "file": "returned_to_sender_foe.png",
+    "anchor": "Foe",
+    "frames": 26,
+    "cols": 6,
+    "w": 240,
+    "h": 216,
+    "ox": 230,
+    "oy": 50,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "ring_of_fire": {
+  "kind": "RingOfFire",
+  "layers": [
+   {
+    "file": "ring_of_fire_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 220,
+    "h": 121,
+    "ox": 10,
+    "oy": 150,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "scald": {
+  "kind": "Scald",
+  "layers": [
+   {
+    "file": "scald_foe.png",
+    "anchor": "Foe",
+    "frames": 30,
+    "cols": 6,
+    "w": 176,
+    "h": 231,
+    "ox": 250,
+    "oy": 40,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "scan_strike": {
+  "kind": "ScanStrike",
+  "layers": [
+   {
+    "file": "scan_strike_hero.png",
+    "anchor": "Hero",
+    "frames": 26,
+    "cols": 6,
+    "w": 140,
+    "h": 84,
+    "ox": 90,
+    "oy": 150,
+    "ppu": 1.4
+   },
+   {
+    "file": "scan_strike_foe.png",
+    "anchor": "Foe",
+    "frames": 26,
+    "cols": 6,
+    "w": 156,
+    "h": 234,
+    "ox": 270,
+    "oy": 60,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "scorching_ray": {
+  "kind": "ScorchingRay",
+  "layers": [
+   {
+    "file": "scorching_ray_hero.png",
+    "anchor": "Hero",
+    "frames": 29,
+    "cols": 6,
+    "w": 120,
+    "h": 120,
+    "ox": 70,
+    "oy": 150,
+    "ppu": 1.5
+   },
+   {
+    "file": "scorching_ray_span.png",
+    "anchor": "Span",
+    "frames": 29,
+    "cols": 6,
+    "w": 250,
+    "h": 75,
+    "ox": 95,
+    "oy": 130,
+    "ppu": 1.0
+   },
+   {
+    "file": "scorching_ray_foe.png",
+    "anchor": "Foe",
+    "frames": 29,
+    "cols": 6,
+    "w": 182,
+    "h": 208,
+    "ox": 260,
+    "oy": 70,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "sear_the_air": {
+  "kind": "SearTheAir",
+  "layers": [
+   {
+    "file": "sear_the_air_foe.png",
+    "anchor": "Foe",
+    "frames": 28,
+    "cols": 6,
+    "w": 165,
+    "h": 187,
+    "ox": 340,
+    "oy": 80,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "searing_counter": {
+  "kind": "SearingCounter",
+  "layers": [
+   {
+    "file": "searing_counter_hero.png",
+    "anchor": "Hero",
+    "frames": 26,
+    "cols": 6,
+    "w": 105,
+    "h": 90,
+    "ox": 80,
+    "oy": 160,
+    "ppu": 1.5
+   },
+   {
+    "file": "searing_counter_span.png",
+    "anchor": "Span",
+    "frames": 26,
+    "cols": 6,
+    "w": 250,
+    "h": 90,
+    "ox": 100,
+    "oy": 120,
+    "ppu": 1.0
+   },
+   {
+    "file": "searing_counter_foe.png",
+    "anchor": "Foe",
+    "frames": 26,
+    "cols": 6,
+    "w": 182,
+    "h": 208,
+    "ox": 260,
+    "oy": 70,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "shared_skies": {
+  "kind": "SharedSkies",
+  "layers": [
+   {
+    "file": "shared_skies_foe.png",
+    "anchor": "Foe",
+    "frames": 30,
+    "cols": 6,
+    "w": 242,
+    "h": 198,
+    "ox": 200,
+    "oy": 60,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "shockwave": {
+  "kind": "Shockwave",
+  "layers": [
+   {
+    "file": "shockwave_hero.png",
+    "anchor": "Hero",
+    "frames": 29,
+    "cols": 6,
+    "w": 120,
+    "h": 120,
+    "ox": 70,
+    "oy": 150,
+    "ppu": 1.5
+   },
+   {
+    "file": "shockwave_span.png",
+    "anchor": "Span",
+    "frames": 29,
+    "cols": 6,
+    "w": 234,
+    "h": 207,
+    "ox": 60,
+    "oy": 60,
+    "ppu": 0.9
+   },
+   {
+    "file": "shockwave_foe.png",
+    "anchor": "Foe",
+    "frames": 29,
+    "cols": 6,
+    "w": 304,
+    "h": 192,
+    "ox": 140,
+    "oy": 20,
+    "ppu": 0.8
+   }
+  ]
+ },
+ "shockwave_rising": {
+  "kind": "ShockwaveRising",
+  "layers": [
+   {
+    "file": "shockwave_rising_span.png",
+    "anchor": "Span",
+    "frames": 30,
+    "cols": 6,
+    "w": 220,
+    "h": 60,
+    "ox": 120,
+    "oy": 190,
+    "ppu": 1.0
+   },
+   {
+    "file": "shockwave_rising_foe.png",
+    "anchor": "Foe",
+    "frames": 30,
+    "cols": 6,
+    "w": 300,
+    "h": 260,
+    "ox": 180,
+    "oy": 30,
+    "ppu": 1.0
+   }
+  ]
+ },
+ "sit_still": {
+  "kind": "SitStill",
+  "layers": [
+   {
+    "file": "sit_still_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 220,
+    "h": 198,
+    "ox": 20,
+    "oy": 70,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "skyfall": {
+  "kind": "Skyfall",
+  "layers": [
+   {
+    "file": "skyfall_hero.png",
+    "anchor": "Hero",
+    "frames": 35,
+    "cols": 6,
+    "w": 140,
+    "h": 270,
+    "ox": 40,
+    "oy": -20,
+    "ppu": 1.0
+   },
+   {
+    "file": "skyfall_foe.png",
+    "anchor": "Foe",
+    "frames": 35,
+    "cols": 6,
+    "w": 270,
+    "h": 306,
+    "ox": 180,
+    "oy": -80,
+    "ppu": 0.9
+   }
+  ]
+ },
+ "slipstream": {
+  "kind": "Slipstream",
+  "layers": [
+   {
+    "file": "slipstream_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 242,
+    "h": 220,
+    "ox": 0,
+    "oy": 40,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "slow_fireball": {
+  "kind": "SlowFireball",
+  "layers": [
+   {
+    "file": "slow_fireball_hero.png",
+    "anchor": "Hero",
+    "frames": 34,
+    "cols": 6,
+    "w": 169,
+    "h": 169,
+    "ox": 45,
+    "oy": 125,
+    "ppu": 1.3
+   },
+   {
+    "file": "slow_fireball_span.png",
+    "anchor": "Span",
+    "frames": 34,
+    "cols": 6,
+    "w": 378,
+    "h": 153,
+    "ox": -40,
+    "oy": 80,
+    "ppu": 0.9
+   },
+   {
+    "file": "slow_fireball_foe.png",
+    "anchor": "Foe",
+    "frames": 34,
+    "cols": 6,
+    "w": 192,
+    "h": 228,
+    "ox": 250,
+    "oy": 60,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "slow_roast": {
+  "kind": "SlowRoast",
+  "layers": [
+   {
+    "file": "slow_roast_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 264,
+    "h": 120,
+    "ox": 0,
+    "oy": 150,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "smolder": {
+  "kind": "Smolder",
+  "layers": [
+   {
+    "file": "smolder_foe.png",
+    "anchor": "Foe",
+    "frames": 30,
+    "cols": 6,
+    "w": 192,
+    "h": 276,
+    "ox": 250,
+    "oy": 20,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "spark_volley": {
+  "kind": "SparkVolley",
+  "layers": [
+   {
+    "file": "spark_volley_hero.png",
+    "anchor": "Hero",
+    "frames": 34,
+    "cols": 6,
+    "w": 80,
+    "h": 80,
+    "ox": 85,
+    "oy": 165,
+    "ppu": 1.6
+   },
+   {
+    "file": "spark_volley_span.png",
+    "anchor": "Span",
+    "frames": 34,
+    "cols": 6,
+    "w": 260,
+    "h": 110,
+    "ox": 90,
+    "oy": 120,
+    "ppu": 1.0
+   },
+   {
+    "file": "spark_volley_foe.png",
+    "anchor": "Foe",
+    "frames": 34,
+    "cols": 6,
+    "w": 168,
+    "h": 210,
+    "ox": 270,
+    "oy": 90,
+    "ppu": 1.4
+   }
+  ]
+ },
+ "stare_down": {
+  "kind": "StareDown",
+  "layers": [
+   {
+    "file": "stare_down_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 210,
+    "h": 210,
+    "ox": 120,
+    "oy": 20,
+    "ppu": 1.4
+   },
+   {
+    "file": "stare_down_foe.png",
+    "anchor": "Foe",
+    "frames": 30,
+    "cols": 6,
+    "w": 192,
+    "h": 192,
+    "ox": 250,
+    "oy": 80,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "steady_breath": {
+  "kind": "SteadyBreath",
+  "layers": [
+   {
+    "file": "steady_breath_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 195,
+    "h": 351,
+    "ox": 40,
+    "oy": -20,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "stormfront": {
+  "kind": "Stormfront",
+  "layers": [
+   {
+    "file": "stormfront_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 328,
+    "h": 200,
+    "ox": 20,
+    "oy": 0,
+    "ppu": 0.8
+   }
+  ]
+ },
+ "sunpo_gem": {
+  "kind": "SunpoGem",
+  "layers": [
+   {
+    "file": "sunpo_gem_hero.png",
+    "anchor": "Hero",
+    "frames": 26,
+    "cols": 6,
+    "w": 165,
+    "h": 220,
+    "ox": 40,
+    "oy": 20,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "swoop": {
+  "kind": "Swoop",
+  "layers": [
+   {
+    "file": "swoop_span.png",
+    "anchor": "Span",
+    "frames": 26,
+    "cols": 6,
+    "w": 280,
+    "h": 150,
+    "ox": 80,
+    "oy": 90,
+    "ppu": 1.0
+   },
+   {
+    "file": "swoop_foe.png",
+    "anchor": "Foe",
+    "frames": 26,
+    "cols": 6,
+    "w": 208,
+    "h": 169,
+    "ox": 250,
+    "oy": 90,
+    "ppu": 1.3
+   },
+   {
+    "file": "swoop_hero.png",
+    "anchor": "Hero",
+    "frames": 26,
+    "cols": 6,
+    "w": 156,
+    "h": 169,
+    "ox": 50,
+    "oy": 100,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "tailwind": {
+  "kind": "Tailwind",
+  "layers": [
+   {
+    "file": "tailwind_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 300,
+    "h": 190,
+    "ox": 0,
+    "oy": 60,
+    "ppu": 1.0
+   }
+  ]
+ },
+ "talon_dash": {
+  "kind": "TalonDash",
+  "layers": [
+   {
+    "file": "talon_dash_span.png",
+    "anchor": "Span",
+    "frames": 16,
+    "cols": 6,
+    "w": 264,
+    "h": 108,
+    "ox": 110,
+    "oy": 110,
+    "ppu": 1.2
+   },
+   {
+    "file": "talon_dash_foe.png",
+    "anchor": "Foe",
+    "frames": 16,
+    "cols": 6,
+    "w": 182,
+    "h": 169,
+    "ox": 260,
+    "oy": 90,
+    "ppu": 1.3
+   },
+   {
+    "file": "talon_dash_hero.png",
+    "anchor": "Hero",
+    "frames": 16,
+    "cols": 6,
+    "w": 156,
+    "h": 143,
+    "ox": 50,
+    "oy": 70,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "talon_flurry": {
+  "kind": "TalonFlurry",
+  "layers": [
+   {
+    "file": "talon_flurry_hero.png",
+    "anchor": "Hero",
+    "frames": 24,
+    "cols": 6,
+    "w": 182,
+    "h": 168,
+    "ox": 50,
+    "oy": 100,
+    "ppu": 1.4
+   },
+   {
+    "file": "talon_flurry_foe.png",
+    "anchor": "Foe",
+    "frames": 24,
+    "cols": 6,
+    "w": 221,
+    "h": 208,
+    "ox": 230,
+    "oy": 90,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "thermal": {
+  "kind": "Thermal",
+  "layers": [
+   {
+    "file": "thermal_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 132,
+    "h": 264,
+    "ox": 50,
+    "oy": 0,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "threat_assessment": {
+  "kind": "ThreatAssessment",
+  "layers": [
+   {
+    "file": "threat_assessment_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 176,
+    "h": 220,
+    "ox": 40,
+    "oy": 40,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "threat_check": {
+  "kind": "ThreatCheck",
+  "layers": [
+   {
+    "file": "threat_check_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 198,
+    "h": 253,
+    "ox": 30,
+    "oy": 20,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "threat_scanner": {
+  "kind": "ThreatScanner",
+  "layers": [
+   {
+    "file": "threat_scanner_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 342,
+    "h": 207,
+    "ox": 20,
+    "oy": 30,
+    "ppu": 0.9
+   }
+  ]
+ },
+ "updraft": {
+  "kind": "Updraft",
+  "layers": [
+   {
+    "file": "updraft_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 168,
+    "h": 264,
+    "ox": 40,
+    "oy": 20,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "wall_of_flame": {
+  "kind": "WallOfFlame",
+  "layers": [
+   {
+    "file": "wall_of_flame_foe.png",
+    "anchor": "Foe",
+    "frames": 28,
+    "cols": 6,
+    "w": 150,
+    "h": 250,
+    "ox": 310,
+    "oy": 0,
+    "ppu": 1.0
+   }
+  ]
+ },
+ "white_heat": {
+  "kind": "WhiteHeat",
+  "layers": [
+   {
+    "file": "white_heat_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 182,
+    "h": 182,
+    "ox": 40,
+    "oy": 120,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "wildfire": {
+  "kind": "Wildfire",
+  "layers": [
+   {
+    "file": "wildfire_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 80,
+    "h": 80,
+    "ox": 85,
+    "oy": 160,
+    "ppu": 1.6
+   },
+   {
+    "file": "wildfire_span.png",
+    "anchor": "Span",
+    "frames": 28,
+    "cols": 6,
+    "w": 260,
+    "h": 110,
+    "ox": 80,
+    "oy": 110,
+    "ppu": 1.0
+   },
+   {
+    "file": "wildfire_foe.png",
+    "anchor": "Foe",
+    "frames": 28,
+    "cols": 6,
+    "w": 242,
+    "h": 220,
+    "ox": 220,
+    "oy": 40,
+    "ppu": 1.1
+   }
+  ]
+ },
+ "wing_guard": {
+  "kind": "WingGuard",
+  "layers": [
+   {
+    "file": "wing_guard_hero.png",
+    "anchor": "Hero",
+    "frames": 30,
+    "cols": 6,
+    "w": 169,
+    "h": 221,
+    "ox": 80,
+    "oy": 60,
+    "ppu": 1.3
+   }
+  ]
+ },
+ "wings_form": {
+  "kind": "WingsForm",
+  "layers": [
+   {
+    "file": "wings_form_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 216,
+    "h": 264,
+    "ox": 20,
+    "oy": 30,
+    "ppu": 1.2
+   }
+  ]
+ },
+ "wingspan": {
+  "kind": "Wingspan",
+  "layers": [
+   {
+    "file": "wingspan_hero.png",
+    "anchor": "Hero",
+    "frames": 28,
+    "cols": 6,
+    "w": 260,
+    "h": 190,
+    "ox": -20,
+    "oy": 60,
+    "ppu": 1.0
+   }
+  ]
+ },
+ "wrath_of_the_fireball": {
+  "kind": "WrathOfTheFireball",
+  "layers": [
+   {
+    "file": "wrath_of_the_fireball_hero.png",
+    "anchor": "Hero",
+    "frames": 33,
+    "cols": 6,
+    "w": 168,
+    "h": 168,
+    "ox": 60,
+    "oy": 100,
+    "ppu": 1.2
+   },
+   {
+    "file": "wrath_of_the_fireball_span.png",
+    "anchor": "Span",
+    "frames": 33,
+    "cols": 6,
+    "w": 306,
+    "h": 162,
+    "ox": 0,
+    "oy": 70,
+    "ppu": 0.9
+   },
+   {
+    "file": "wrath_of_the_fireball_foe.png",
+    "anchor": "Foe",
+    "frames": 33,
+    "cols": 6,
+    "w": 320,
+    "h": 264,
+    "ox": 130,
+    "oy": -60,
+    "ppu": 0.8
+   }
+  ]
+ }
+}

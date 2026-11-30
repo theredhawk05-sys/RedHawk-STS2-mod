@@ -1,0 +1,11 @@
+﻿{
+  "id": "EpochLib",
+  "name": "EpochLib",
+  "author": "RedHawk",
+  "description": "Unlock challenges for modded characters: register epochs and they appear on a Mod Unlocks screen.",
+  "version": "v0.1.1",
+  "min_game_version": "0.107.0",
+  "has_pck": false,
+  "has_dll": true,
+  "affects_gameplay": true
+}

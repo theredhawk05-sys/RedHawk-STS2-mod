@@ -1,0 +1,685 @@
+[gd_scene load_steps=33 format=3]
+
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/sky.png" id="sky"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/city_far.png" id="city_far"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/city_near.png" id="city_near"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/charge.png" id="charge"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/charge_glow.png" id="charge_glow"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/charui/energy/ember.png" id="ember"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/wing_2.png" id="h_wing_2"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/Wing_1.png" id="h_Wing_1"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/Paint_Layer_6__2.png" id="h_Paint_Layer_6__2"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/Jacket_2.png" id="h_Jacket_2"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/Pants.png" id="h_Pants"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/Belt.png" id="h_Belt"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/Neck.png" id="h_Neck"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/Jacket_1.png" id="h_Jacket_1"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/Paint_Layer_6.png" id="h_Paint_Layer_6"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/Arm_1.png" id="h_Arm_1"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/Hair.png" id="h_Hair"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/Hair_2.png" id="h_Hair_2"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/Face.png" id="h_Face"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/EYE.png" id="h_EYE"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/EYEbrow.png" id="h_EYEbrow"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/hair_3.png" id="h_hair_3"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/hair_4.png" id="h_hair_4"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/hair_5.png" id="h_hair_5"]
+[ext_resource type="Texture2D" path="res://RedHawkMod/images/char_select/hero/cowlick.png" id="h_cowlick"]
+
+[sub_resource type="Gradient" id="fade"]
+offsets = PackedFloat32Array(0, 0.15, 0.7, 1)
+colors = PackedColorArray(1, 0.9, 0.5, 0, 1, 0.75, 0.35, 1, 1, 0.4, 0.1, 0.8, 0.6, 0.1, 0.05, 0)
+
+[sub_resource type="GradientTexture1D" id="fade_tex"]
+gradient = SubResource("fade")
+
+[sub_resource type="ParticleProcessMaterial" id="rise"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1000, 10, 1)
+direction = Vector3(0.15, -1, 0)
+spread = 20.0
+initial_velocity_min = 60.0
+initial_velocity_max = 170.0
+gravity = Vector3(0, -12, 0)
+scale_min = 0.15
+scale_max = 0.55
+color_ramp = SubResource("fade_tex")
+turbulence_enabled = true
+turbulence_noise_strength = 2.0
+turbulence_influence_min = 0.05
+turbulence_influence_max = 0.15
+
+[sub_resource type="ParticleProcessMaterial" id="suck"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 320.0
+emission_ring_inner_radius = 240.0
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -650.0
+radial_accel_max = -480.0
+tangential_accel_min = 120.0
+tangential_accel_max = 220.0
+scale_min = 0.25
+scale_max = 0.6
+color_ramp = SubResource("fade_tex")
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[sub_resource type="Animation" id="idle"]
+resource_name = "idle"
+length = 6.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hero:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625, 3.75, 3.875, 4, 4.125, 4.25, 4.375, 4.5, 4.625, 4.75, 4.875, 5, 5.125, 5.25, 5.375, 5.5, 5.625, 5.75, 5.875, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 5.60), Vector2(0, -0.25), Vector2(0, -5.97), Vector2(0, -8.83), Vector2(0, -8.39), Vector2(0, -5.98), Vector2(0, -2.95), Vector2(0, 0.12), Vector2(0, 3.20), Vector2(0, 6.21), Vector2(0, 8.52), Vector2(0, 8.73), Vector2(0, 5.60), Vector2(0, -0.25), Vector2(0, -5.97), Vector2(0, -8.83), Vector2(0, -8.39), Vector2(0, -5.98), Vector2(0, -2.95), Vector2(0, 0.12), Vector2(0, 3.20), Vector2(0, 6.21), Vector2(0, 8.52), Vector2(0, 8.73), Vector2(0, 5.60), Vector2(0, -0.25), Vector2(0, -5.97), Vector2(0, -8.83), Vector2(0, -8.39), Vector2(0, -5.98), Vector2(0, -2.95), Vector2(0, 0.12), Vector2(0, 3.20), Vector2(0, 6.21), Vector2(0, 8.52), Vector2(0, 8.73), Vector2(0, 5.60), Vector2(0, -0.25), Vector2(0, -5.97), Vector2(0, -8.83), Vector2(0, -8.39), Vector2(0, -5.98), Vector2(0, -2.95), Vector2(0, 0.12), Vector2(0, 3.20), Vector2(0, 6.21), Vector2(0, 8.52), Vector2(0, 8.73), Vector2(0, 5.60)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hero/Figure/Body:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625, 3.75, 3.875, 4, 4.125, 4.25, 4.375, 4.5, 4.625, 4.75, 4.875, 5, 5.125, 5.25, 5.375, 5.5, 5.625, 5.75, 5.875, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.00000, 0.00271, 0.00524, 0.00740, 0.00907, 0.01012, 0.01047, 0.01012, 0.00907, 0.00740, 0.00524, 0.00271, 0.00000, -0.00271, -0.00524, -0.00740, -0.00907, -0.01012, -0.01047, -0.01012, -0.00907, -0.00740, -0.00524, -0.00271, -0.00000, 0.00271, 0.00524, 0.00740, 0.00907, 0.01012, 0.01047, 0.01012, 0.00907, 0.00740, 0.00524, 0.00271, 0.00000, -0.00271, -0.00524, -0.00740, -0.00907, -0.01012, -0.01047, -0.01012, -0.00907, -0.00740, -0.00524, -0.00271, -0.00000]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hero/Figure/Body:scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625, 3.75, 3.875, 4, 4.125, 4.25, 4.375, 4.5, 4.625, 4.75, 4.875, 5, 5.125, 5.25, 5.375, 5.5, 5.625, 5.75, 5.875, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1.00452), Vector2(1, 1.00607), Vector2(1, 1.00721), Vector2(1, 1.00786), Vector2(1, 1.00798), Vector2(1, 1.00755), Vector2(1, 1.00660), Vector2(1, 1.00521), Vector2(1, 1.00346), Vector2(1, 1.00147), Vector2(1, 0.99939), Vector2(1, 0.99735), Vector2(1, 0.99548), Vector2(1, 0.99393), Vector2(1, 0.99279), Vector2(1, 0.99214), Vector2(1, 0.99202), Vector2(1, 0.99245), Vector2(1, 0.99340), Vector2(1, 0.99479), Vector2(1, 0.99654), Vector2(1, 0.99853), Vector2(1, 1.00061), Vector2(1, 1.00265), Vector2(1, 1.00452), Vector2(1, 1.00607), Vector2(1, 1.00721), Vector2(1, 1.00786), Vector2(1, 1.00798), Vector2(1, 1.00755), Vector2(1, 1.00660), Vector2(1, 1.00521), Vector2(1, 1.00346), Vector2(1, 1.00147), Vector2(1, 0.99939), Vector2(1, 0.99735), Vector2(1, 0.99548), Vector2(1, 0.99393), Vector2(1, 0.99279), Vector2(1, 0.99214), Vector2(1, 0.99202), Vector2(1, 0.99245), Vector2(1, 0.99340), Vector2(1, 0.99479), Vector2(1, 0.99654), Vector2(1, 0.99853), Vector2(1, 1.00061), Vector2(1, 1.00265), Vector2(1, 1.00452)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Hero/Figure/Body/wing_2:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625, 3.75, 3.875, 4, 4.125, 4.25, 4.375, 4.5, 4.625, 4.75, 4.875, 5, 5.125, 5.25, 5.375, 5.5, 5.625, 5.75, 5.875, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.00000, -0.07858, -0.11922, -0.11477, -0.08275, -0.04173, -0.00000, 0.04173, 0.08275, 0.11477, 0.11922, 0.07858, 0.00000, -0.07858, -0.11922, -0.11477, -0.08275, -0.04173, -0.00000, 0.04173, 0.08275, 0.11477, 0.11922, 0.07858, 0.00000, -0.07858, -0.11922, -0.11477, -0.08275, -0.04173, -0.00000, 0.04173, 0.08275, 0.11477, 0.11922, 0.07858, 0.00000, -0.07858, -0.11922, -0.11477, -0.08275, -0.04173, -0.00000, 0.04173, 0.08275, 0.11477, 0.11922, 0.07858, 0.00000]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hero/Figure/Body/Wing_1:rotation")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625, 3.75, 3.875, 4, 4.125, 4.25, 4.375, 4.5, 4.625, 4.75, 4.875, 5, 5.125, 5.25, 5.375, 5.5, 5.625, 5.75, 5.875, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.02737, 0.05621, 0.11148, 0.12025, 0.09468, 0.05512, 0.01331, -0.02833, -0.06999, -0.10647, -0.12213, -0.09677, -0.02737, 0.05621, 0.11148, 0.12025, 0.09468, 0.05512, 0.01331, -0.02833, -0.06999, -0.10647, -0.12213, -0.09677, -0.02737, 0.05621, 0.11148, 0.12025, 0.09468, 0.05512, 0.01331, -0.02833, -0.06999, -0.10647, -0.12213, -0.09677, -0.02737, 0.05621, 0.11148, 0.12025, 0.09468, 0.05512, 0.01331, -0.02833, -0.06999, -0.10647, -0.12213, -0.09677, -0.02737]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Hero/Figure/Body/Pants:rotation")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625, 3.75, 3.875, 4, 4.125, 4.25, 4.375, 4.5, 4.625, 4.75, 4.875, 5, 5.125, 5.25, 5.375, 5.5, 5.625, 5.75, 5.875, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.03141, -0.02587, -0.00875, 0.01288, 0.02797, 0.03114, 0.02507, 0.01503, 0.00428, -0.00643, -0.01716, -0.02675, -0.03141, -0.02587, -0.00875, 0.01288, 0.02797, 0.03114, 0.02507, 0.01503, 0.00428, -0.00643, -0.01716, -0.02675, -0.03141, -0.02587, -0.00875, 0.01288, 0.02797, 0.03114, 0.02507, 0.01503, 0.00428, -0.00643, -0.01716, -0.02675, -0.03141, -0.02587, -0.00875, 0.01288, 0.02797, 0.03114, 0.02507, 0.01503, 0.00428, -0.00643, -0.01716, -0.02675, -0.03141]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Hero/Figure/Body/Arm_1:rotation")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625, 3.75, 3.875, 4, 4.125, 4.25, 4.375, 4.5, 4.625, 4.75, 4.875, 5, 5.125, 5.25, 5.375, 5.5, 5.625, 5.75, 5.875, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.04258, -0.02806, 0.00000, 0.02806, 0.04258, 0.04099, 0.02955, 0.01490, 0.00000, -0.01490, -0.02955, -0.04099, -0.04258, -0.02806, -0.00000, 0.02806, 0.04258, 0.04099, 0.02955, 0.01490, 0.00000, -0.01490, -0.02955, -0.04099, -0.04258, -0.02806, -0.00000, 0.02806, 0.04258, 0.04099, 0.02955, 0.01490, 0.00000, -0.01490, -0.02955, -0.04099, -0.04258, -0.02806, -0.00000, 0.02806, 0.04258, 0.04099, 0.02955, 0.01490, 0.00000, -0.01490, -0.02955, -0.04099, -0.04258]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Hero/Figure/Body/Paint_Layer_6:rotation")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625, 3.75, 3.875, 4, 4.125, 4.25, 4.375, 4.5, 4.625, 4.75, 4.875, 5, 5.125, 5.25, 5.375, 5.5, 5.625, 5.75, 5.875, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.15705, -0.12933, -0.04374, 0.06438, 0.13984, 0.15569, 0.12533, 0.07515, 0.02140, -0.03213, -0.08578, -0.13377, -0.15705, -0.12933, -0.04374, 0.06438, 0.13984, 0.15569, 0.12533, 0.07515, 0.02140, -0.03213, -0.08578, -0.13377, -0.15705, -0.12933, -0.04374, 0.06438, 0.13984, 0.15569, 0.12533, 0.07515, 0.02140, -0.03213, -0.08578, -0.13377, -0.15705, -0.12933, -0.04374, 0.06438, 0.13984, 0.15569, 0.12533, 0.07515, 0.02140, -0.03213, -0.08578, -0.13377, -0.15705]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Hero/Figure/Body/Paint_Layer_6__2:rotation")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625, 3.75, 3.875, 4, 4.125, 4.25, 4.375, 4.5, 4.625, 4.75, 4.875, 5, 5.125, 5.25, 5.375, 5.5, 5.625, 5.75, 5.875, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.01762, 0.01995, 0.02092, 0.02046, 0.01861, 0.01549, 0.01132, 0.00637, 0.00099, -0.00446, -0.00960, -0.01409, -0.01762, -0.01995, -0.02092, -0.02046, -0.01861, -0.01549, -0.01132, -0.00637, -0.00099, 0.00446, 0.00960, 0.01409, 0.01762, 0.01995, 0.02092, 0.02046, 0.01861, 0.01549, 0.01132, 0.00637, 0.00099, -0.00446, -0.00960, -0.01409, -0.01762, -0.01995, -0.02092, -0.02046, -0.01861, -0.01549, -0.01132, -0.00637, -0.00099, 0.00446, 0.00960, 0.01409, 0.01762]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Hero/Figure/Body/Head:rotation")
+tracks/9/interp = 2
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625, 3.75, 3.875, 4, 4.125, 4.25, 4.375, 4.5, 4.625, 4.75, 4.875, 5, 5.125, 5.25, 5.375, 5.5, 5.625, 5.75, 5.875, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.01959, -0.01053, 0.00083, 0.01105, 0.01778, 0.02107, 0.02205, 0.02154, 0.01969, 0.01641, 0.01192, 0.00725, 0.00406, 0.00337, 0.00403, 0.00332, -0.00033, -0.00620, -0.01252, -0.01797, -0.02207, -0.02476, -0.02585, -0.02455, -0.01959, -0.01053, 0.00083, 0.01105, 0.01778, 0.02107, 0.02205, 0.02154, 0.01969, 0.01641, 0.01192, 0.00725, 0.00406, 0.00337, 0.00403, 0.00332, -0.00033, -0.00620, -0.01252, -0.01797, -0.02207, -0.02476, -0.02585, -0.02455, -0.01959]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Hero/Figure/Body/Head/Hair:rotation")
+tracks/10/interp = 2
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625, 3.75, 3.875, 4, 4.125, 4.25, 4.375, 4.5, 4.625, 4.75, 4.875, 5, 5.125, 5.25, 5.375, 5.5, 5.625, 5.75, 5.875, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.03490, 0.02874, 0.00972, -0.01431, -0.03108, -0.03460, -0.02785, -0.01670, -0.00476, 0.00714, 0.01906, 0.02973, 0.03490, 0.02874, 0.00972, -0.01431, -0.03108, -0.03460, -0.02785, -0.01670, -0.00476, 0.00714, 0.01906, 0.02973, 0.03490, 0.02874, 0.00972, -0.01431, -0.03108, -0.03460, -0.02785, -0.01670, -0.00476, 0.00714, 0.01906, 0.02973, 0.03490, 0.02874, 0.00972, -0.01431, -0.03108, -0.03460, -0.02785, -0.01670, -0.00476, 0.00714, 0.01906, 0.02973, 0.03490]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Hero/Figure/Body/Head/Hair_2:rotation")
+tracks/11/interp = 2
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625, 3.75, 3.875, 4, 4.125, 4.25, 4.375, 4.5, 4.625, 4.75, 4.875, 5, 5.125, 5.25, 5.375, 5.5, 5.625, 5.75, 5.875, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.06108, 0.05029, 0.01701, -0.02504, -0.05438, -0.06055, -0.04874, -0.02922, -0.00832, 0.01250, 0.03336, 0.05202, 0.06108, 0.05029, 0.01701, -0.02504, -0.05438, -0.06055, -0.04874, -0.02922, -0.00832, 0.01250, 0.03336, 0.05202, 0.06108, 0.05029, 0.01701, -0.02504, -0.05438, -0.06055, -0.04874, -0.02922, -0.00832, 0.01250, 0.03336, 0.05202, 0.06108, 0.05029, 0.01701, -0.02504, -0.05438, -0.06055, -0.04874, -0.02922, -0.00832, 0.01250, 0.03336, 0.05202, 0.06108]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Hero/Figure/Body/Head/hair_3:rotation")
+tracks/12/interp = 2
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625, 3.75, 3.875, 4, 4.125, 4.25, 4.375, 4.5, 4.625, 4.75, 4.875, 5, 5.125, 5.25, 5.375, 5.5, 5.625, 5.75, 5.875, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.06980, 0.05748, 0.01944, -0.02861, -0.06215, -0.06920, -0.05570, -0.03340, -0.00951, 0.01428, 0.03812, 0.05945, 0.06980, 0.05748, 0.01944, -0.02861, -0.06215, -0.06920, -0.05570, -0.03340, -0.00951, 0.01428, 0.03812, 0.05945, 0.06980, 0.05748, 0.01944, -0.02861, -0.06215, -0.06920, -0.05570, -0.03340, -0.00951, 0.01428, 0.03812, 0.05945, 0.06980, 0.05748, 0.01944, -0.02861, -0.06215, -0.06920, -0.05570, -0.03340, -0.00951, 0.01428, 0.03812, 0.05945, 0.06980]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Hero/Figure/Body/Head/hair_4:rotation")
+tracks/13/interp = 2
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625, 3.75, 3.875, 4, 4.125, 4.25, 4.375, 4.5, 4.625, 4.75, 4.875, 5, 5.125, 5.25, 5.375, 5.5, 5.625, 5.75, 5.875, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.08725, 0.07185, 0.02430, -0.03577, -0.07769, -0.08650, -0.06963, -0.04175, -0.01189, 0.01785, 0.04765, 0.07431, 0.08725, 0.07185, 0.02430, -0.03577, -0.07769, -0.08650, -0.06963, -0.04175, -0.01189, 0.01785, 0.04765, 0.07431, 0.08725, 0.07185, 0.02430, -0.03577, -0.07769, -0.08650, -0.06963, -0.04175, -0.01189, 0.01785, 0.04765, 0.07431, 0.08725, 0.07185, 0.02430, -0.03577, -0.07769, -0.08650, -0.06963, -0.04175, -0.01189, 0.01785, 0.04765, 0.07431, 0.08725]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Hero/Figure/Body/Head/hair_5:rotation")
+tracks/14/interp = 2
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625, 3.75, 3.875, 4, 4.125, 4.25, 4.375, 4.5, 4.625, 4.75, 4.875, 5, 5.125, 5.25, 5.375, 5.5, 5.625, 5.75, 5.875, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.06980, 0.05748, 0.01944, -0.02861, -0.06215, -0.06920, -0.05570, -0.03340, -0.00951, 0.01428, 0.03812, 0.05945, 0.06980, 0.05748, 0.01944, -0.02861, -0.06215, -0.06920, -0.05570, -0.03340, -0.00951, 0.01428, 0.03812, 0.05945, 0.06980, 0.05748, 0.01944, -0.02861, -0.06215, -0.06920, -0.05570, -0.03340, -0.00951, 0.01428, 0.03812, 0.05945, 0.06980, 0.05748, 0.01944, -0.02861, -0.06215, -0.06920, -0.05570, -0.03340, -0.00951, 0.01428, 0.03812, 0.05945, 0.06980]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Hero/Figure/Body/Head/cowlick:rotation")
+tracks/15/interp = 2
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625, 3.75, 3.875, 4, 4.125, 4.25, 4.375, 4.5, 4.625, 4.75, 4.875, 5, 5.125, 5.25, 5.375, 5.5, 5.625, 5.75, 5.875, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.13960, 0.11496, 0.03888, -0.05723, -0.12430, -0.13839, -0.11140, -0.06680, -0.01902, 0.02856, 0.07624, 0.11890, 0.13960, 0.11496, 0.03888, -0.05723, -0.12430, -0.13839, -0.11140, -0.06680, -0.01902, 0.02856, 0.07624, 0.11890, 0.13960, 0.11496, 0.03888, -0.05723, -0.12430, -0.13839, -0.11140, -0.06680, -0.01902, 0.02856, 0.07624, 0.11890, 0.13960, 0.11496, 0.03888, -0.05723, -0.12430, -0.13839, -0.11140, -0.06680, -0.01902, 0.02856, 0.07624, 0.11890, 0.13960]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Hero/Charge/Orb:rotation")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -6.28319]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Hero/Charge/Orb:scale")
+tracks/17/interp = 2
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.96, 0.96), Vector2(1.05, 1.05), Vector2(0.96, 0.96), Vector2(1.05, 1.05), Vector2(0.96, 0.96), Vector2(1.05, 1.05), Vector2(0.96, 0.96), Vector2(1.05, 1.05), Vector2(0.96, 0.96), Vector2(1.05, 1.05), Vector2(0.96, 0.96), Vector2(1.05, 1.05), Vector2(0.96, 0.96)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Hero/Charge/Glow:modulate")
+tracks/18/interp = 2
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.6), Color(1, 1, 1, 1), Color(1, 1, 1, 0.6), Color(1, 1, 1, 1), Color(1, 1, 1, 0.6), Color(1, 1, 1, 1), Color(1, 1, 1, 0.6), Color(1, 1, 1, 1), Color(1, 1, 1, 0.6), Color(1, 1, 1, 1), Color(1, 1, 1, 0.6), Color(1, 1, 1, 1), Color(1, 1, 1, 0.6)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Hero/Figure/Body/Head/EYE:visible")
+tracks/19/interp = 0
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 2, 2.13, 4.7, 4.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="lib"]
+_data = {
+&"idle": SubResource("idle")
+}
+
+[node name="RedHawkSelectBg" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SkyBleed" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("sky")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Stage" type="Control" parent="."]
+layout_mode = 0
+offset_left = 469.09
+offset_top = 127.27
+offset_right = 2389.09
+offset_bottom = 1207.27
+scale = Vector2(0.910909, 0.910909)
+mouse_filter = 2
+
+[node name="Sky" type="TextureRect" parent="Stage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("sky")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CityFar" type="TextureRect" parent="Stage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("city_far")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CityNear" type="TextureRect" parent="Stage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("city_near")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="EmberBand" type="Control" parent="Stage"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Embers" type="GPUParticles2D" parent="Stage/EmberBand"]
+position = Vector2(960, 30)
+amount = 70
+lifetime = 7.0
+preprocess = 7.0
+texture = ExtResource("ember")
+process_material = SubResource("rise")
+
+[node name="Hero" type="Control" parent="Stage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Figure" type="Control" parent="Stage/Hero"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = -165.7
+offset_top = -284.5
+offset_right = -165.7
+offset_bottom = -284.5
+mouse_filter = 2
+
+[node name="Body" type="Control" parent="Stage/Hero/Figure"]
+layout_mode = 3
+anchors_preset = 0
+pivot_offset = Vector2(828.8, 951.1)
+mouse_filter = 2
+
+[node name="wing_2" type="TextureRect" parent="Stage/Hero/Figure/Body"]
+layout_mode = 0
+offset_left = 2.7
+offset_top = 274.5
+offset_right = 779.7
+offset_bottom = 1267.5
+pivot_offset = Vector2(741.8, 375.0)
+mouse_filter = 2
+texture = ExtResource("h_wing_2")
+expand_mode = 1
+
+[node name="Wing_1" type="TextureRect" parent="Stage/Hero/Figure/Body"]
+layout_mode = 0
+offset_left = 889.9
+offset_top = 345.1
+offset_right = 1449.9
+offset_bottom = 1113.1
+pivot_offset = Vector2(34.0, 293.5)
+mouse_filter = 2
+texture = ExtResource("h_Wing_1")
+expand_mode = 1
+
+[node name="Paint_Layer_6__2" type="TextureRect" parent="Stage/Hero/Figure/Body"]
+layout_mode = 0
+offset_left = 872.3
+offset_top = 623.6
+offset_right = 1372.3
+offset_bottom = 759.6
+pivot_offset = Vector2(31.2, 42.1)
+mouse_filter = 2
+texture = ExtResource("h_Paint_Layer_6__2")
+expand_mode = 1
+
+[node name="Jacket_2" type="TextureRect" parent="Stage/Hero/Figure/Body"]
+layout_mode = 0
+offset_left = 759.5
+offset_top = 559.8
+offset_right = 953.5
+offset_bottom = 958.8
+pivot_offset = Vector2(69.3, 391.3)
+mouse_filter = 2
+texture = ExtResource("h_Jacket_2")
+expand_mode = 1
+
+[node name="Pants" type="TextureRect" parent="Stage/Hero/Figure/Body"]
+layout_mode = 0
+offset_left = 614.1
+offset_top = 926.6
+offset_right = 948.1
+offset_bottom = 1774.6
+pivot_offset = Vector2(217.4, 17.7)
+mouse_filter = 2
+texture = ExtResource("h_Pants")
+expand_mode = 1
+
+[node name="Belt" type="TextureRect" parent="Stage/Hero/Figure/Body"]
+layout_mode = 0
+offset_left = 722.8
+offset_top = 902.2
+offset_right = 922.8
+offset_bottom = 944.2
+pivot_offset = Vector2(106.0, 48.9)
+mouse_filter = 2
+texture = ExtResource("h_Belt")
+expand_mode = 1
+
+[node name="Neck" type="TextureRect" parent="Stage/Hero/Figure/Body"]
+layout_mode = 0
+offset_left = 762.2
+offset_top = 501.4
+offset_right = 873.2
+offset_bottom = 650.4
+pivot_offset = Vector2(66.6, 449.7)
+mouse_filter = 2
+texture = ExtResource("h_Neck")
+expand_mode = 1
+
+[node name="Jacket_1" type="TextureRect" parent="Stage/Hero/Figure/Body"]
+layout_mode = 0
+offset_left = 650.8
+offset_top = 559.8
+offset_right = 938.8
+offset_bottom = 965.8
+pivot_offset = Vector2(178.0, 391.3)
+mouse_filter = 2
+texture = ExtResource("h_Jacket_1")
+expand_mode = 1
+
+[node name="Paint_Layer_6" type="TextureRect" parent="Stage/Hero/Figure/Body"]
+layout_mode = 0
+offset_left = 907.6
+offset_top = 709.2
+offset_right = 923.6
+offset_bottom = 731.2
+pivot_offset = Vector2(8.2, 1.4)
+mouse_filter = 2
+texture = ExtResource("h_Paint_Layer_6")
+expand_mode = 1
+
+[node name="Arm_1" type="TextureRect" parent="Stage/Hero/Figure/Body"]
+layout_mode = 0
+offset_left = 577.4
+offset_top = 634.5
+offset_right = 750.4
+offset_bottom = 1153.5
+pivot_offset = Vector2(108.7, 38.0)
+mouse_filter = 2
+texture = ExtResource("h_Arm_1")
+expand_mode = 1
+
+[node name="Head" type="Control" parent="Stage/Hero/Figure/Body"]
+layout_mode = 3
+anchors_preset = 0
+pivot_offset = Vector2(849.2, 604.6)
+mouse_filter = 2
+
+[node name="Hair" type="TextureRect" parent="Stage/Hero/Figure/Body/Head"]
+layout_mode = 0
+offset_left = 686.1
+offset_top = 360.1
+offset_right = 893.1
+offset_bottom = 557.1
+pivot_offset = Vector2(115.5, 101.9)
+mouse_filter = 2
+texture = ExtResource("h_Hair")
+expand_mode = 1
+
+[node name="Hair_2" type="TextureRect" parent="Stage/Hero/Figure/Body/Head"]
+layout_mode = 0
+offset_left = 817.9
+offset_top = 345.1
+offset_right = 962.9
+offset_bottom = 475.1
+pivot_offset = Vector2(51.6, 62.5)
+mouse_filter = 2
+texture = ExtResource("h_Hair_2")
+expand_mode = 1
+
+[node name="Face" type="TextureRect" parent="Stage/Hero/Figure/Body/Head"]
+layout_mode = 0
+offset_left = 782.6
+offset_top = 437.5
+offset_right = 915.6
+offset_bottom = 588.5
+pivot_offset = Vector2(66.6, 167.1)
+mouse_filter = 2
+texture = ExtResource("h_Face")
+expand_mode = 1
+
+[node name="EYE" type="TextureRect" parent="Stage/Hero/Figure/Body/Head"]
+layout_mode = 0
+offset_left = 847.8
+offset_top = 491.8
+offset_right = 886.8
+offset_bottom = 522.8
+pivot_offset = Vector2(1.4, 112.8)
+mouse_filter = 2
+texture = ExtResource("h_EYE")
+expand_mode = 1
+
+[node name="EYEbrow" type="TextureRect" parent="Stage/Hero/Figure/Body/Head"]
+layout_mode = 0
+offset_left = 851.9
+offset_top = 481.0
+offset_right = 894.9
+offset_bottom = 507.0
+pivot_offset = Vector2(-2.7, 123.6)
+mouse_filter = 2
+texture = ExtResource("h_EYEbrow")
+expand_mode = 1
+
+[node name="hair_3" type="TextureRect" parent="Stage/Hero/Figure/Body/Head"]
+layout_mode = 0
+offset_left = 788.0
+offset_top = 456.5
+offset_right = 849.0
+offset_bottom = 536.5
+pivot_offset = Vector2(54.3, 32.6)
+mouse_filter = 2
+texture = ExtResource("h_hair_3")
+expand_mode = 1
+
+[node name="hair_4" type="TextureRect" parent="Stage/Hero/Figure/Body/Head"]
+layout_mode = 0
+offset_left = 726.9
+offset_top = 381.8
+offset_right = 863.9
+offset_bottom = 521.8
+pivot_offset = Vector2(88.3, 66.6)
+mouse_filter = 2
+texture = ExtResource("h_hair_4")
+expand_mode = 1
+
+[node name="hair_5" type="TextureRect" parent="Stage/Hero/Figure/Body/Head"]
+layout_mode = 0
+offset_left = 758.2
+offset_top = 373.6
+offset_right = 951.2
+offset_bottom = 525.6
+pivot_offset = Vector2(84.2, 61.1)
+mouse_filter = 2
+texture = ExtResource("h_hair_5")
+expand_mode = 1
+
+[node name="cowlick" type="TextureRect" parent="Stage/Hero/Figure/Body/Head"]
+layout_mode = 0
+offset_left = 864.1
+offset_top = 342.4
+offset_right = 912.1
+offset_bottom = 419.4
+pivot_offset = Vector2(19.0, 65.2)
+mouse_filter = 2
+texture = ExtResource("h_cowlick")
+expand_mode = 1
+
+[node name="Charge" type="Control" parent="Stage/Hero"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 1502.6
+offset_top = 381.7
+offset_right = 1502.6
+offset_bottom = 381.7
+mouse_filter = 2
+
+[node name="Orb" type="TextureRect" parent="Stage/Hero/Charge"]
+layout_mode = 0
+offset_left = -410.0
+offset_top = -410.0
+offset_right = 410.0
+offset_bottom = 410.0
+pivot_offset = Vector2(410, 410)
+mouse_filter = 2
+texture = ExtResource("charge")
+
+[node name="Glow" type="TextureRect" parent="Stage/Hero/Charge"]
+material = SubResource("add")
+layout_mode = 0
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 500.0
+offset_bottom = 500.0
+mouse_filter = 2
+texture = ExtResource("charge_glow")
+
+[node name="Suck" type="GPUParticles2D" parent="Stage/Hero/Charge"]
+amount = 45
+lifetime = 0.8
+preprocess = 1.0
+texture = ExtResource("ember")
+process_material = SubResource("suck")
+
+[node name="Anim" type="AnimationPlayer" parent="Stage"]
+libraries = {
+&"": SubResource("lib")
+}
+autoplay = &"idle"

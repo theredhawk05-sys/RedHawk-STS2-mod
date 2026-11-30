@@ -1,0 +1,35 @@
+[h1]RedHawk: the hero with wings of fire[/h1]
+Koya Hidaki joins the Spire. RedHawk is a new playable character for Slay the Spire 2 with 95 cards, 13 relics, 6 potions and five original mechanics, all built around fire and flight.
+
+[h2]Five ways to fight[/h2]
+[list]
+[*][b]Burn[/b]: stack fire on enemies. At 5 Burn they are Scorched (your attacks hit 25% harder), at 10 Blazing (the fire spreads). Burn fades by a quarter each turn.
+[*][b]Flight[/b]: while you fly, every enemy hit is halved and spends one stack. Spend your Flight as ammo with Dive and Skyfall.
+[*][b]Intercept[/b]: burn incoming attacks out of the air. Each intercepted hit does 0 damage and sets the attacker on fire.
+[*][b]Simmer[/b]: hold cards in your hand. Every turn you keep them, they grow stronger.
+[*][b]Threat[/b]: read each enemy's next attack as a tier from F to A, find the Weak Spot and finish it.
+[/list]
+The builds mix: Flight keeps your Burn alive, Intercept feeds Burn, Simmer cards carry fire, and Threat finds Weak Spots on burning enemies.
+
+[h2]What's in it[/h2]
+[list]
+[*]95 cards, each with its own animated art and attack effect
+[*]13 relics, including a boss relic for every build, and 6 potions
+[*]Fully animated character: ground and flying idles, two attack animations, death and revive, shop and rest-site poses
+[*]His own energy counter, character select art and map marker
+[*]Sound effects, keyword visuals (Burn auras, a fire-shield ring for Intercept, Flight and Simmer popups)
+[*]Unique dialogue with every Ancient
+[*]Co-op team cards for multiplayer
+[*]Unlock timeline with 6 epochs
+[/list]
+
+[h2]Requirements[/h2]
+[list]
+[*]BaseLib
+[*]EpochLib
+[/list]
+
+[i]Early test version: numbers are still being tuned. Feedback on balance and bugs is welcome in the comments.[/i]
+
+---- change note (v0.3.0) ----
+v0.3.0: balance pass (Burn now fades by a quarter, Intercept halves each turn, 20 card/relic changes). New: 5 boss relics, sound effects, Burn/Intercept/Simmer visuals, Flight popup, Ancient dialogue, own energy counter, new character art and eye. Fixed: Simmer cards and Five Hours now actually Retain; Flight shows full intent damage and halves the real hit; shop crash on the beta branch; missing Threat Scanner art.

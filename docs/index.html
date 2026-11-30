@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RedHawk Mod Devlog</title>
+<meta name="description" content="How the RedHawk character mod for Slay the Spire 2 was built: VFX pipeline, animation rig, card art, mechanics, tests and Workshop release.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f1ec; --panel:#ffffff; --panel2:#efe6de; --ink:#1d1416; --muted:#6a5a58; --line:#e0d2c8;
+  --fire:#d9381e; --ember:#f07b22; --gold:#e8a720; --code-bg:#1c1518; --code-ink:#f3e7dc; --link:#b52c14;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#120d0f; --panel:#1b1417; --panel2:#241a1d; --ink:#f3e7dc; --muted:#b3a09a; --line:#33262a;
+    --fire:#ff5233; --ember:#ff9640; --gold:#ffc34a; --code-bg:#0d090a; --code-ink:#f3e7dc; --link:#ff8a5c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#120d0f; --panel:#1b1417; --panel2:#241a1d; --ink:#f3e7dc; --muted:#b3a09a; --line:#33262a;
+  --fire:#ff5233; --ember:#ff9640; --gold:#ffc34a; --code-bg:#0d090a; --code-ink:#f3e7dc; --link:#ff8a5c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--link)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header.hero{background:linear-gradient(160deg,#2a0d08 0%,#5a160b 45%,#a8290f 80%,#e0631c 100%);color:#fff4e8;padding:56px 0 40px}
+header.hero h1{font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(44px,9vw,86px);line-height:.95;margin:0;letter-spacing:1px}
+header.hero p{max-width:640px;font-size:18px;opacity:.92}
+.credit{display:inline-block;margin-top:10px;padding:8px 12px;border:1px solid rgba(255,240,220,.35);border-radius:8px;font-size:14px;background:rgba(0,0,0,.18)}
+.showcase{margin-top:26px;border-radius:12px;width:100%;height:auto;display:block;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+nav.toc a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;padding:6px 10px;border-radius:6px}
+nav.toc a:hover{background:var(--panel2);color:var(--ink)}
+section{padding:44px 0 8px}
+h2{font-family:"Bebas Neue",Impact,sans-serif;font-size:42px;letter-spacing:.5px;margin:0 0 6px;color:var(--fire)}
+h3{font-size:20px;margin:30px 0 8px}
+.lede{font-size:18px;color:var(--muted);margin-top:0}
+code{font-family:"JetBrains Mono",Consolas,monospace;font-size:.88em;background:var(--panel2);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);color:var(--code-ink);padding:16px;border-radius:10px;overflow-x:auto;font:13.5px/1.55 "JetBrains Mono",Consolas,monospace;border:1px solid var(--line)}
+pre code{background:none;padding:0;font-size:inherit;color:inherit}
+.c{color:#9b8a84}.k{color:#ff9a5c}.s{color:#ffd27a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:18px 0}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{width:100%;height:auto;display:block;background:#18131a}
+figcaption{padding:8px 10px;font-size:13px;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+.note{border-left:4px solid var(--ember);background:var(--panel);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;background:var(--panel);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel2);font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+ol.flow{counter-reset:s;list-style:none;padding:0}
+ol.flow>li{counter-increment:s;position:relative;padding:12px 14px 12px 56px;margin:10px 0;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+ol.flow>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--fire);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}
+.pipe span{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-weight:600;font-size:14px}
+.pipe b{color:var(--ember)}
+.sheet{max-width:576px}
+footer{margin-top:50px;padding:30px 0 50px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.theme-btn{position:fixed;right:14px;bottom:14px;z-index:9;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:20px;padding:7px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+@media (max-width:600px){h2{font-size:34px} pre{font-size:12.5px} ol.flow>li{padding-left:50px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>RedHawk<br>for Slay the Spire 2</h1>
+    <p>How I built a full playable-character mod: 95 cards, a layered animation rig, and hand-timed fire effects that land on the exact frame the damage does. Mostly about the VFX, because that's what people keep asking about.</p>
+    <span class="credit">Art, animation and visual design: me. Coding: assisted by Claude (Anthropic's AI).</span>
+    <img class="showcase" src="media/showcase.jpg" alt="RedHawk Workshop showcase image" width="1000" height="563">
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#stack">Stack</a><a href="#vfx">VFX</a><a href="#timing">Timing</a><a href="#runtime">Runtime</a><a href="#auras">Auras</a>
+  <a href="#rig">Animation rig</a><a href="#cardart">Card art</a><a href="#mechanics">Mechanics</a><a href="#codegen">Code gen</a>
+  <a href="#tests">Tests</a><a href="#epochs">EpochLib</a><a href="#ship">Build &amp; ship</a><a href="#lessons">Lessons</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ============================================================ STACK -->
+<section id="stack">
+  <h2>The stack</h2>
+  <p class="lede">Slay the Spire 2 is Godot 4 + C#, not the Java / ModTheSpire setup from the first game, so everything here is a .NET mod.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Piece</th><th>What it's for</th></tr>
+    <tr><td><b>.NET 9 + C#</b></td><td>The mod itself (cards, powers, relics, VFX nodes). <code>Alchyr.Sts2.Templates</code> for the project template.</td></tr>
+    <tr><td><b>BaseLib</b></td><td>Community library for custom characters, card pools and content registration (Workshop dependency).</td></tr>
+    <tr><td><b>Harmony</b></td><td>Runtime patches into the game (shoot anim on card play, hover art, energy counter, shop pose, dialogue).</td></tr>
+    <tr><td><b>MegaDot 4.5.1 (mono)</b></td><td>The Godot build matching the game, used to export the <code>.pck</code> with scenes, textures and video.</td></tr>
+    <tr><td><b>ilspycmd</b></td><td>Decompiling <code>sts2.dll</code> to see how the base cards, pools and hooks work.</td></tr>
+    <tr><td><b>Python + Pillow + NumPy</b></td><td>Every art and VFX generator: rig builder, card art, effect sheets, preview GIFs.</td></tr>
+    <tr><td><b>xUnit</b></td><td>Tests for all the pure game rules (Burn math, Flight, timing, sheet placement…).</td></tr>
+  </table></div>
+  <h3>Repo layout</h3>
+<pre><code>RedHawkMod/
+  RedHawkModCode/
+    MainFile.cs        <span class="c">mod entry, registers Harmony patches</span>
+    Character/         <span class="c">character definition, card/relic/potion pools, UI patches</span>
+    Cards/             <span class="c">one file per card (95)</span>
+    Powers/            <span class="c">Burn, Flight, Intercept + build powers</span>
+    Relics/ Potions/
+    Logic/             <span class="c">PURE rules, no Godot types -> unit tested</span>
+    Vfx/               <span class="c">effect player, auras, hover, hurt, charge dash</span>
+  RedHawkMod/          <span class="c">Godot side: images/, scenes/, localization/, video/</span>
+RedHawkMod.Tests/      <span class="c">xUnit tests for Logic/</span>
+EpochLib/              <span class="c">separate library mod: unlock timeline</span>
+tools/                 <span class="c">Python generators (art, rigs, VFX sheets, previews)</span></code></pre>
+  <div class="note">The big rule for the whole project: <b>gameplay rules live in <code>Logic/</code> as plain C# with no Godot</b>, so they can be unit tested without launching the game. Godot nodes only read those rules and draw.</div>
+</section>
+
+<!-- ============================================================ VFX -->
+<section id="vfx">
+  <h2>VFX: how the fire works</h2>
+  <p class="lede">Every card has its own effect. They're pre-rendered frame by frame in Python, packed into sprite sheets, and played back in Godot pinned to RedHawk, the target, or stretched between them.</p>
+
+  <div class="grid">
+    <figure><img src="media/vfx_fireball.gif" alt="Fireball effect preview" loading="lazy" width="420" height="300"><figcaption>Fireball: charges in the palm, flies, hard-cut white impact</figcaption></figure>
+    <figure><img src="media/vfx_wrath_of_the_fireball.gif" alt="Wrath of the Fireball effect preview" loading="lazy" width="420" height="300"><figcaption>Wrath of the Fireball</figcaption></figure>
+    <figure><img src="media/vfx_skyfall.gif" alt="Skyfall effect preview" loading="lazy" width="420" height="300"><figcaption>Skyfall: a dive that spans the field</figcaption></figure>
+    <figure><img src="media/vfx_phoenix_rebirth.gif" alt="Blue Inferno effect preview" loading="lazy" width="420" height="300"><figcaption>Blue Inferno</figcaption></figure>
+    <figure><img src="media/vfx_shockwave.gif" alt="Shockwave effect preview" loading="lazy" width="420" height="300"><figcaption>Shockwave</figcaption></figure>
+    <figure><img src="media/vfx_final_gem.gif" alt="Final Gem effect preview" loading="lazy" width="420" height="300"><figcaption>Final Gem</figcaption></figure>
+    <figure><img src="media/vfx_talon_flurry.gif" alt="Talon Flurry effect preview" loading="lazy" width="420" height="300"><figcaption>Talon Flurry</figcaption></figure>
+    <figure><img src="media/vfx_koujis_tip.gif" alt="Empty the Trash effect preview" loading="lazy" width="420" height="300"><figcaption>Empty the Trash (Kouji from my cut-outs)</figcaption></figure>
+  </div>
+  <p>These are the preview GIFs the pipeline spits out: the effect composited over a stand-in battle scene so I can judge it without booting the game.</p>
+
+  <h3>The pipeline at a glance</h3>
+  <div class="pipe">
+    <span>Python draw(frame)</span><b>→</b><span>painted-light canvas</span><b>→</b><span>RGBA frames</span><b>→</b><span>6-column sheet PNG</span><b>→</b><span>manifest.json</span><b>→</b><span>Godot node draws 1 cell per frame</span>
+  </div>
+
+  <h3>1. Two generations of effects</h3>
+  <p>The first version drew every effect live in Godot's <code>_Draw()</code> with polygons, circles and lines (ported 1:1 from Python preview scripts). It worked, but polygons can't do soft light: no real glow, no bloom, and Godot spams triangulation errors if a flame polygon folds over itself.</p>
+  <p>Version 2 moves the drawing <i>offline</i>. Python paints each frame on a float canvas with additive light and bloom, saves sprite sheets, and the game just plays them. The old code-drawn effects are still there as a fallback: if a sheet or texture is missing, the card falls back to its drawn effect instead of showing nothing.</p>
+
+  <h3>2. One shared "preview space"</h3>
+  <p>All effects are authored in a fixed 420×300 battle stage where RedHawk always stands at <code>HERO = (110,175)</code> and the enemy at <code>FOE = (330,175)</code>. One preview unit = 2.4 game pixels. Because every effect uses the same stage, the game can map it onto <i>any</i> real fight: whatever the actual positions of the two creatures are.</p>
+
+  <h3>3. The painted-light canvas</h3>
+  <p>The core is a tiny painting class (<code>Sc</code> in <code>tools/scene_art.py</code>). It's a NumPy float RGB buffer, supersampled 2×, with drawing calls that can be <b>normal</b> (paint over) or <b>additive</b> (light adds up, like real fire):</p>
+<pre><code>s.glow(c, r, col, a)          <span class="c"># soft additive light: wide halo + tight core</span>
+s.circle(c, r, col, add=True, blur=2)
+s.ring(c, r, width, col, add=True)
+s.poly(points, col, add=True)  <span class="c"># spikes, flame tongues, claw slashes</span>
+s.line(points, w, col, add=True)
+s.tongue(base, h, w, ang, u)   <span class="c"># animated flame tongue that sways with phase u</span>
+s.text("SLAM", c, size, ...)   <span class="c"># manga shout text</span></code></pre>
+  <p>When a frame is finished it goes through <code>finish_rgba()</code>, which is the trick that makes additive fire work on a transparent sheet:</p>
+<pre><code><span class="k">def</span> finish_rgba(self, bloom=.6):
+    x = self._bloom(self.rgb, bloom)                 <span class="c"># blur the hot pixels back on top</span>
+    x = x / (1 + np.maximum(x - .85, 0) * .9)        <span class="c"># soft shoulder: whites roll off, don't clip flat</span>
+    a = np.maximum(self.alpha, x.max(-1))            <span class="c"># ALPHA = brightest channel</span>
+    col = x / a                                      <span class="c"># un-premultiply</span>
+    <span class="k">return</span> rgba(col, a).resize(final_size, LANCZOS)  <span class="c"># downsample = free anti-aliasing</span></code></pre>
+  <div class="note"><b>Why "alpha = brightness":</b> light has no "coverage". A glow drawn additively on black is just colour. Turning its brightness into alpha means a bright core is fully opaque and the faint edge of a halo fades out naturally when it's drawn over the game.</div>
+
+  <h3>4. Effects are functions of the frame number</h3>
+  <p>Each card's effect is one Python function <code>draw(s, f, layer)</code>: given a canvas, a frame number and which layer is being rendered, draw that frame. No physics, no particle state. Everything is computed from <code>f</code> with a few helpers:</p>
+<pre><code><span class="k">def</span> ramp(f, a, b):        <span class="c"># 0 before frame a, 1 after frame b</span>
+    <span class="k">return</span> clamp((f - a) / (b - a))
+
+<span class="k">def</span> env(f, a, b, c, d):   <span class="c"># fade in a->b, hold, fade out c->d</span>
+    <span class="k">return</span> ramp(f, a, b) * (1 - ramp(f, c, d))
+
+<span class="k">def</span> ease_out(t): <span class="k">return</span> 1 - (1 - t) ** 3</code></pre>
+  <p>Because it's a pure function of <code>f</code>, every frame is reproducible (random sparks use a seeded RNG), and I can re-render one card in seconds while tweaking.</p>
+  <p>Shared building blocks get reused across cards, e.g. <code>impact()</code>, the hit burst used on most attacks:</p>
+<pre><code><span class="k">def</span> impact(s, c, r, k, seed=0, col=GOLD):
+    <span class="s">"""Hit burst, k in [0,1] after contact: white core, spikes, shock ring, sparks."""</span>
+    s.glow(c, r * (1.4 + k), col, 1.3 * (1 - k))                     <span class="c"># big fading light</span>
+    s.circle(c, r * .45 * (1 - k) ** .5, HOT, add=True)              <span class="c"># white-hot core shrinks</span>
+    s.ring(c, r * (.4 + 1.3 * ease_out(k)), ..., HOT, add=True)      <span class="c"># shock ring expands</span>
+    <span class="k">for</span> i <span class="k">in</span> range(12): ...  <span class="c"># 12 random spikes shoot out then thin</span>
+    <span class="k">for</span> i <span class="k">in</span> range(16): ...  <span class="c"># 16 sparks fly out and fall a little (gravity = 10*k*k)</span></code></pre>
+  <p>Others: <code>comet()</code> (fireball with a trail), <code>feathers_burst()</code>, <code>charge_ball()</code>, <code>claw()</code>, <code>text_slam()</code> (big text that overshoots in and fades), <code>foe_flames()</code>.</p>
+
+  <h3>5. Layers: hero, span, foe</h3>
+  <p>One effect is usually split into 2–3 sheets, each pinned to something different in game:</p>
+  <div class="tablewrap"><table>
+    <tr><th>Anchor</th><th>Pinned to</th><th>Used for</th></tr>
+    <tr><td><code>Hero</code></td><td>RedHawk (or his palm for shots)</td><td>charge-up, wings, auras, self buffs</td></tr>
+    <tr><td><code>Span</code></td><td>stretched + rotated so its HERO point sits on RedHawk and its FOE point on the target</td><td>projectile flight, beams, chains, dives</td></tr>
+    <tr><td><code>Foe</code></td><td>the target</td><td>impacts, burning, debuff marks</td></tr>
+  </table></div>
+  <p>Each layer is declared with a box in preview space (only that area is rendered, so sheets stay small) and a resolution:</p>
+<pre><code><span class="s">"fireball"</span>: (<span class="s">"Fireball"</span>, 24, fireball_fx, [
+    (<span class="s">"hero"</span>, <span class="s">"Hero"</span>, (80, 160, 60, 60),   1.6),   <span class="c"># name, anchor, box (x, y, w, h), px per unit</span>
+    (<span class="s">"span"</span>, <span class="s">"Span"</span>, (40, 140, 300, 80),  1.0),
+    (<span class="s">"foe"</span>,  <span class="s">"Foe"</span>,  (250, 80, 160, 180), 1.2),
+]),</code></pre>
+  <p>The function gets the layer name and only draws its part: <code>if L == "hero": charge_ball(...)</code>, <code>if L == "foe": impact(...)</code>, and so on.</p>
+
+  <h3>6. Sheets + manifest</h3>
+  <p>Frames are packed row by row, 6 columns wide, into one PNG per layer (<code>fireball_hero.png</code>, <code>fireball_span.png</code>, <code>fireball_foe.png</code>). The script also writes <code>manifest.json</code> telling the game how to read each sheet:</p>
+  <figure class="sheet"><img src="media/sheet_example.png" alt="Fireball hero layer sprite sheet, 24 frames in a 6 by 4 grid" loading="lazy" width="576" height="384"><figcaption>fireball_hero.png: 24 frames, 6 columns</figcaption></figure>
+<pre><code>"fireball": { "kind": "Fireball", "layers": [
+  { "file": "fireball_hero.png", "anchor": "Hero", "frames": 24, "cols": 6,
+    "w": 96, "h": 96, "ox": 80, "oy": 160, "ppu": 1.6 },
+  { "file": "fireball_span.png", "anchor": "Span", ... },
+  { "file": "fireball_foe.png",  "anchor": "Foe",  ... } ] }</code></pre>
+  <p><code>ox, oy</code> = where the frame's top-left sits in preview space; <code>ppu</code> = sheet pixels per preview unit. That's all the game needs to put it back in the right place at the right size.</p>
+</section>
+
+<!-- ============================================================ TIMING -->
+<section id="timing">
+  <h2>Timing: hit frame = damage frame</h2>
+  <p class="lede">The thing that makes effects feel good: the enemy takes damage on the exact frame the effect hits, not before or after.</p>
+  <p>Every effect has a timing entry in <code>Logic/VfxTiming.cs</code>: total frames, the hit frame, playback fps, and whether it's a shot from the palm:</p>
+<pre><code>VfxKind.Fireball     => new(..., total: 24, hit: 19, fps: FpsForRelease(16), shot: <span class="k">true</span>, release: 16),
+VfxKind.FlameShield  => Orig(<span class="s">"shield"</span>, 24, 12, 30f),
+VfxKind.SlowFireball => Shot(VfxFamily.Fireball, <span class="s">"slow"</span>, 34, 14),
+
+<span class="k">public static float</span> SecondsToImpact(VfxKind k) { <span class="k">var</span> t = Of(k); <span class="k">return</span> t.Hit / t.Fps; }</code></pre>
+  <p>The Python renderer uses the <b>same frame count</b>, so the artwork's impact is drawn on the same frame the code thinks is the hit. Cards then do:</p>
+<pre><code><span class="k">await</span> RedHawkVfx.SpawnAndWaitForImpact(VfxKind.Fireball, Owner.Creature, cardPlay.Target);
+<span class="k">await</span> DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(<span class="k">this</span>, cardPlay)
+    .Targeting(cardPlay.Target)...;   <span class="c">// lands exactly on the impact frame</span></code></pre>
+<pre><code><span class="k">public static async</span> Task SpawnAndWaitForImpact(VfxKind kind, Creature? from, Creature? to)
+{
+    <span class="c">// during a charge, hold the effect back so its hit lands when the fist reaches the target</span>
+    <span class="k">float</span> wait = ChargeRules.SpawnDelay(ChargeDash.SinceCharge(from), SecondsToImpact(kind));
+    <span class="k">if</span> (wait > 0) <span class="k">await</span> Cmd.Wait(wait);
+    Spawn(kind, from, to);
+    <span class="k">await</span> Cmd.Wait(SecondsToImpact(kind));
+}</code></pre>
+  <h3>Syncing with the body</h3>
+  <ul>
+    <li><b>Shots:</b> every card plays RedHawk's "shoot" pose. The rig has a <code>Hand</code> marker on the palm; while the effect is before its release frame it follows that marker, so the fireball really charges in his hand. Fps is chosen so the release frame matches the pose's throw (<code>ShotRules.FpsForRelease</code>).</li>
+    <li><b>Melee / dive cards:</b> RedHawk dashes to the target (<code>ChargeDash</code>), and the effect's spawn is delayed so its hit frame lines up with the fist arriving.</li>
+    <li><b>Self-target cards</b> that visually reach for an enemy (scans, roasts) automatically aim at the most threatening enemy.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ RUNTIME -->
+<section id="runtime">
+  <h2>Runtime: playing a sheet in Godot</h2>
+  <p class="lede">One <code>Node2D</code> per effect, added to the combat VFX layer, advances a frame counter and draws one cell of each layer.</p>
+<pre><code><span class="k">public override void</span> _Process(<span class="k">double</span> delta)
+{
+    _time += (<span class="k">float</span>)delta;
+    <span class="k">int</span> f = (<span class="k">int</span>)(_time * _fps);
+    <span class="k">if</span> (_shot && f < _release) FollowHand();     <span class="c">// stay in the palm until thrown</span>
+    <span class="k">if</span> (f >= _total) { QueueFree(); <span class="k">return</span>; }  <span class="c">// effect done, remove node</span>
+    <span class="k">if</span> (f != _frame) { _frame = f; QueueRedraw(); }
+}
+
+<span class="k">private bool</span> DrawSheet(<span class="k">int</span> f)
+{
+    <span class="k">if</span> (!Sheets().TryGetValue(_kind, <span class="k">out var</span> layers)) <span class="k">return false</span>;   <span class="c">// no sheet -> drawn fallback</span>
+    <span class="k">foreach</span> (<span class="k">var</span> l <span class="k">in</span> layers)
+    {
+        <span class="k">var</span> (col, row) = SheetVfxRules.Cell(f, l.Cols);                <span class="c">// which cell in the grid</span>
+        <span class="k">var</span> x = SheetVfxRules.Place(l.Anchor, heroPos, targetPos, U, _solo);
+        DrawSetTransform(x.GamePivot, x.Rotation, <span class="k">new</span>(x.ScaleX, x.ScaleY));
+        <span class="k">var</span> dst = <span class="k">new</span> Rect2(l.Origin - x.PreviewPivot, <span class="k">new</span>(l.FrameW, l.FrameH) / l.PxPerUnit);
+        DrawTextureRectRegion(Tex(l.File), dst, <span class="k">new</span> Rect2(col * l.FrameW, row * l.FrameH, l.FrameW, l.FrameH));
+    }
+    <span class="k">return true</span>;
+}</code></pre>
+  <p>The placement math is in a pure, tested class:</p>
+<pre><code><span class="k">public static</span> SheetXf Place(SheetAnchor anchor, Vector2 a, Vector2 b, <span class="k">float</span> u, <span class="k">bool</span> solo)
+{
+    <span class="k">switch</span> (anchor)
+    {
+        <span class="k">case</span> SheetAnchor.Foe:  <span class="k">return new</span>(Foe, b, u, u, 0f);       <span class="c">// preview FOE point -> target</span>
+        <span class="k">case</span> SheetAnchor.Span:
+            <span class="k">var</span> d = b - a;
+            <span class="k">return new</span>(Hero, a, d.Length() / (Foe.X - Hero.X), u,   <span class="c">// stretch to the real distance</span>
+                       MathF.Atan2(d.Y, d.X));                    <span class="c">// and rotate toward the target</span>
+        <span class="k">default</span>:               <span class="k">return new</span>(Hero, a, u, u, 0f);       <span class="c">// preview HERO point -> RedHawk</span>
+    }
+}</code></pre>
+  <p>Textures are loaded once and cached; the manifest is parsed once. If anything fails to load, the effect silently uses the old drawn version, so a missing file never breaks a fight.</p>
+</section>
+
+<!-- ============================================================ AURAS -->
+<section id="auras">
+  <h2>Persistent effects &amp; style rules</h2>
+  <p>Not everything is a one-shot sheet. Status visuals are live Godot nodes that poll state every frame:</p>
+  <ul>
+    <li><b>BurnAura</b>: low flames at an enemy's feet when Scorched (Burn 5+), climbing its sides when Blazing (10+). Each flame tongue loops on its own clock.</li>
+    <li><b>FlightHover</b>: while RedHawk has Flight, eases his body 90px up, swaps the rig to the fly idle, draws heat flicker and a ground shadow with dust.</li>
+    <li><b>InterceptRing</b>, <b>Simmer / Flight popups</b>, <b>HurtAnim</b> (picks light/heavy hurt from % of max HP lost).</li>
+  </ul>
+  <h3>The style rules every effect follows</h3>
+  <div class="card">
+    <ol>
+      <li><b>Hard-cut flash.</b> Impacts appear at full size on frame 1. No fading in a hit.</li>
+      <li><b>White-hot core, colour at the edge.</b> The centre of fire is near white; red/orange only in the falloff.</li>
+      <li><b>Dark copy under bright strokes.</b> A darker, wider copy behind each bright shape so it reads on any background.</li>
+      <li><b>Every layer dies on its own clock.</b> Glow, ring, sparks and smoke all end at different frames, so nothing "switches off".</li>
+      <li><b>Nothing symmetric.</b> Random angles and lengths (seeded) for spikes and sparks.</li>
+      <li><b>Red only as flame or glow.</b> Never flat red shapes.</li>
+      <li><b>One "moment to remember" per effect</b>, written down before drawing (e.g. Fireball: the white impact flash).</li>
+      <li><b>The character art is never redrawn.</b> RedHawk is already on screen; Kouji appears only via my own cut-outs.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ RIG -->
+<section id="rig">
+  <h2>The animation rig</h2>
+  <p class="lede">RedHawk is a cut-out rig built straight from my layered drawings. Nothing is redrawn: the code only moves my layers.</p>
+  <p>Every animation in the game rig, rendered from the same layers and motion the mod uses:</p>
+  <div class="tablewrap"><table>
+    <tr><th>Animation</th><th>When it plays</th></tr>
+    <tr><td><code>idle</code></td><td>On the ground (3 s loop: breathing, hair sway, blinks)</td></tr>
+    <tr><td><code>fly</code></td><td>While he has Flight (wing beat and bob, lifted 90px)</td></tr>
+    <tr><td><code>shoot</code> / <code>fly_shoot</code></td><td>Every card play; the card's fire leaves the palm on the throw</td></tr>
+    <tr><td><code>charge</code></td><td>Melee and dive cards: dashes to the target and back</td></tr>
+    <tr><td><code>hurt_light</code> / <code>hurt_heavy</code></td><td>Hit on the ground; heavy from 15% of max HP</td></tr>
+    <tr><td><code>fly_hurt_1</code>…<code>_4</code></td><td>Hit in the air; 4 recoil strengths by damage, heavy whenever the hit takes his last Flight</td></tr>
+    <tr><td><code>die</code> / <code>revive</code></td><td>Death, and the co-op revive</td></tr>
+  </table></div>
+  <div class="grid">
+    <figure><img src="media/body_idle.gif" alt="Ground idle animation" loading="lazy" width="300"><figcaption>idle</figcaption></figure>
+    <figure><img src="media/body_fly.gif" alt="Fly idle animation" loading="lazy" width="300"><figcaption>fly</figcaption></figure>
+    <figure><img src="media/body_shoot.gif" alt="Shoot animation" loading="lazy" width="300"><figcaption>shoot</figcaption></figure>
+    <figure><img src="media/body_fly_shoot.gif" alt="Fly shoot animation" loading="lazy" width="300"><figcaption>fly_shoot</figcaption></figure>
+    <figure><img src="media/body_charge.gif" alt="Charge attack animation" loading="lazy" width="300"><figcaption>charge (in game, ChargeDash also moves him to the target and back)</figcaption></figure>
+    <figure><img src="media/body_hurt_light.gif" alt="Light hurt animation" loading="lazy" width="300"><figcaption>hurt_light</figcaption></figure>
+    <figure><img src="media/body_hurt_heavy.gif" alt="Heavy hurt animation" loading="lazy" width="300"><figcaption>hurt_heavy</figcaption></figure>
+    <figure><img src="media/body_die_revive.gif" alt="Death then revive: chars, burns away from the top into an ash pile, then reforms" loading="lazy" width="320"><figcaption>die → revive: chars, burns away top-down into ash, then reforms in flame</figcaption></figure>
+  </div>
+  <figure><img src="media/body_fly_hurts.gif" alt="Four fly hurt strengths side by side" loading="lazy" width="640"><figcaption>fly_hurt_1 to fly_hurt_4, weakest left</figcaption></figure>
+  <ol class="flow">
+    <li><b>Draw in layers.</b> Each pose (idle, fly idle, attack, fly attack, hurts, charge) is an <code>.ora</code> (OpenRaster) file with separate layers: face, eye, brow, hair strands, jacket, arms, wings…</li>
+    <li><b>Unpack.</b> <code>tools/make_idle.py</code> opens each .ora (it's a zip with a <code>stack.xml</code>), exports every layer as a half-resolution PNG and records its position in <code>redhawk_layers.json</code>.</li>
+    <li><b>Describe motion as math.</b> <code>tools/redhawk_anims.py</code> returns, for any time <code>t</code>, a 3×3 transform matrix per layer plus which layers are hidden (blinks). Breathing is a tiny vertical squash of the legs; hair sways with phase offsets; wings rotate around the shoulder.</li>
+    <li><b>Bake to Godot.</b> The script writes a <code>.tscn</code> scene: one <code>Sprite2D</code> per layer and an <code>AnimationPlayer</code> with position/rotation/scale/visibility tracks for every animation.</li>
+    <li><b>Play from C#.</b> Harmony patches start <code>shoot</code>/<code>fly_shoot</code> on every card play, <code>FlightHover</code> swaps idle↔fly, <code>HurtAnim</code> plays hurts, <code>ChargeDash</code> moves the whole visuals node to the target and back.</li>
+  </ol>
+<pre><code><span class="k">def</span> idle_cfg(t):
+    P = 1.5                                    <span class="c"># breath period, seconds</span>
+    b = (1 - math.cos(TAU * t / P)) / 2        <span class="c"># 0..1..0 smooth breath</span>
+    legs = M_scale(1, 1 - 0.008 * b, 700, FOOT)   <span class="c"># 0.8% squash around the feet</span>
+    drop = (FOOT - 600) * 0.008 * b            <span class="c"># upper body sinks by the same amount</span>
+    ...</code></pre>
+  <p>Motion sizes are kept small on purpose (body 0.1–0.5% of height, flames and wings a few degrees) so it reads as alive, not wobbly. Every loop is periodic, so frame 0 = the last frame and there's no pop.</p>
+  <h3>Death and revive</h3>
+  <p>The death is pure Godot data, no game code: he holds his drawn pose with eyes closed, shakes, catches fire and <b>chars</b> (a shader blends every layer toward a dark brown grey), then <b>burns away from the top down</b>. The shader moves a burn line down the body with two layers of noise so the edge is ragged; pixels above it vanish, and the 16px just below it glow yellow to orange. Fire, burn-line flames, smoke and embers are <code>CPUParticles2D</code> switched on and off by AnimationPlayer tracks, and my ash pile grows in at his feet, left smouldering. <b>Revive</b> runs the same values backwards in a burst of flame and hands over to <code>idle</code>.</p>
+<pre><code><span class="k">def</span> die_state(t):   <span class="c"># 3.6 s</span>
+    <span class="k">return</span> {<span class="s">"charred"</span>: ease(0.1, 1.4, t), <span class="s">"burn"</span>: ease(1.3, 3.1, t), <span class="s">"ash"</span>: ease(1.4, 3.1, t),
+            <span class="s">"shake"</span>: 3.0 * ease(0.0, 1.0, t) * (1 - ease(2.6, 3.1, t)),
+            <span class="s">"Fire"</span>: t < 2.4, <span class="s">"BurnLine"</span>: 1.1 <= t < 3.0, <span class="s">"Smoke"</span>: t >= 1.2, <span class="s">"Embers"</span>: <span class="k">True</span>}</code></pre>
+<pre><code><span class="c">// burn shader (per layer, rig_pos = position in the rig)</span>
+<span class="k">float</span> line = mix(LINE_TOP, LINE_BOTTOM, burn);
+<span class="k">float</span> d = rig_pos.y - line + (noise(rig_pos / 14.0) - 0.5) * 30.0 + (noise(rig_pos / 4.0) - 0.5) * 8.0;
+<span class="k">if</span> (d < 0.0) COLOR.a = 0.0;                                    <span class="c">// burnt away</span>
+<span class="k">else if</span> (d < 16.0) COLOR.rgb = mix(vec3(1.0, 0.85, 0.35), vec3(0.85, 0.2, 0.03), d / 16.0);  <span class="c">// glowing edge</span></code></pre>
+  <p> The character-select screen is another rig: a burning city in layers, embers, a charging fireball and RedHawk flapping.</p>
+</section>
+
+<!-- ============================================================ CARD ART -->
+<section id="cardart">
+  <h2>Card art &amp; hover animation</h2>
+  <ul>
+    <li><b>Scene art</b> (<code>tools/scene_art.py</code>): painted-light scenes for story-moment cards, using the same canvas as the VFX plus vignette and film grain. RedHawk is composited from my own sprite layers (<code>rh_sprite.py</code>: pose, swap a layer, hue-shift a jacket), Kouji from my reference-sheet cut-outs.</li>
+    <li><b>Icon art</b> (<code>tools/gen_art.py</code>): layered vector shapes per card, one "shape word" each, dark copy under bright strokes.</li>
+    <li><b>Hover loops</b> (<code>tools/anim_art.py</code>): every drawing call is recorded as its own layer, then each layer gets a small phase-shifted motion around its natural pivot. Motion is zero at <code>u=0</code>, so frame 0 is the static portrait and the loop closes.</li>
+    <li><b>In game</b> (<code>Vfx/CardArtHover.cs</code>): a Harmony patch on the card holder's focus refresh steps the portrait through a vertical frame strip while hovered and restores the static art on unhover.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ MECHANICS -->
+<section id="mechanics">
+  <h2>Mechanics &amp; card design</h2>
+  <p class="lede">Every mechanic comes from a moment in my story <i>RedHawk: Origins</i>; the base game is only used as a yardstick for numbers.</p>
+  <p>I decompiled the base card pools and counted them: every character has <b>4 Basic + 20 Common + 38 Uncommon + 27 Rare + 2 Ancient</b>, Commons are never Powers, about 7 damage / 6 block per energy at Common. RedHawk follows the same skeleton.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Mechanic</th><th>What it does</th></tr>
+    <tr><td><b>Burn</b></td><td>Enemy damage-over-time, ticks at end of enemy turn, then loses a quarter. 5+ = <i>Scorched</i> (+25% from your attacks), 10+ = <i>Blazing</i> (ticks spread 2 Burn).</td></tr>
+    <tr><td><b>Flight</b></td><td>Each enemy hit is halved and spends 1 stack. Also spent as ammo by dive cards.</td></tr>
+    <tr><td><b>Intercept N</b></td><td>Next N hits do 0; the attacker gets Burn equal to a quarter of the hit.</td></tr>
+    <tr><td><b>Simmer</b></td><td>Retained cards that grow every turn you hold them, reset when played.</td></tr>
+    <tr><td><b>Threat tier</b></td><td>Enemies get a tier F–A from their intended damage; <i>Weak Spot</i> = ≤30% HP or Burn 5+. Read cards scale with it.</td></tr>
+  </table></div>
+  <p>Plus 13 relics, 6 potions, 4 co-op team cards, custom energy counter, shop and rest-site poses, unique Ancient dialogue and sound effects.</p>
+</section>
+
+<!-- ============================================================ CODEGEN -->
+<section id="codegen">
+  <h2>Generating 95 cards</h2>
+  <p>Cards are mostly data, so they're generated: <code>tools/gen_cards.py</code> writes one C# class per card from a table (cost, type, rarity, numbers, VFX kind), and <code>tools/gen_loc.py</code> merges the names and descriptions into the localization JSON, idempotently, so re-running never duplicates entries:</p>
+<pre><code><span class="s">"SparkVolley"</span>: (<span class="s">"Spark Volley"</span>,
+  <span class="s">"Deal {Damage:diff()} damage {Hits:diff()} times.\nApply {Burn:diff()} Burn per hit."</span>),</code></pre>
+  <p>Hand-written logic stays in shared base classes (<code>RedHawkModCard</code>, <code>RedHawkSimmerCard</code>, <code>RedHawkTeamCard</code>) and the powers.</p>
+</section>
+
+<!-- ============================================================ TESTS -->
+<section id="tests">
+  <h2>Tests</h2>
+  <p>Booting the game to check one number is slow, so every rule that can be pure is pure and tested: Burn decay and thresholds, Flight halving, Intercept, Simmer growth, threat tiers, which hurt animation to play, charge offsets, VFX timing, sheet cell/placement math, keyword parsing, sound picks. 190+ xUnit tests, written from the requirement first and then implemented.</p>
+<pre><code>[Fact]
+<span class="k">public void</span> Span_sheets_stretch_from_hero_to_target()
+{
+    <span class="k">var</span> a = <span class="k">new</span> Vector2(500, 600); <span class="k">var</span> b = <span class="k">new</span> Vector2(1500, 500);
+    <span class="k">var</span> x = SheetVfxRules.Place(SheetAnchor.Span, a, b, U, <span class="k">false</span>);
+    AssertNear(a, x.Map(Hero));   <span class="c">// preview HERO point lands on RedHawk</span>
+    AssertNear(b, x.Map(Foe));    <span class="c">// preview FOE point lands on the target</span>
+}</code></pre>
+  <p>The Python side has its own checks too (<code>tools/test_*.py</code>): they read the generated Godot scenes back and compare the idle, shoot, charge and death tracks against the intended motion.</p>
+</section>
+
+<!-- ============================================================ EPOCHS -->
+<section id="epochs">
+  <h2>EpochLib</h2>
+  <p>StS2 unlocks content through "epochs" on a timeline, which mod characters don't get. So I split that out into its own library mod, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3847704961">EpochLib on the Workshop</a>: you list epochs, it locks their cards/relics/potions, tracks the challenges, announces unlocks and shows a <b>Mod Unlocks</b> screen with a tab per character. It keeps its own save files and never touches the game's. Console <code>unlock all</code> also unlocks mod epochs. Any modder can use it.</p>
+</section>
+
+<!-- ============================================================ SHIP -->
+<section id="ship">
+  <h2>Build &amp; ship</h2>
+<pre><code>dotnet test                       <span class="c"># all Logic tests</span>
+python tools/vfx_sheets.py        <span class="c"># re-render effect sheets + preview GIFs (or one: vfx_sheets.py fireball)</span>
+python tools/make_idle.py ...     <span class="c"># rebuild the body rig from the .ora files</span>
+dotnet publish                    <span class="c"># builds the dll, exports RedHawkMod.pck with MegaDot, copies to mods\RedHawkMod</span></code></pre>
+  <p>The release ships only RedHawkMod (dll + json + pck) and depends on BaseLib and EpochLib from the Workshop. Uploads go through the community mod uploader with Steam running.</p>
+  <div class="note">The game log at <code>%APPDATA%\SlayTheSpire2\logs\godot.log</code> is replaced on every launch. Read it before restarting or the error is gone.</div>
+</section>
+
+<!-- ============================================================ LESSONS -->
+<section id="lessons">
+  <h2>Lessons</h2>
+  <ul>
+    <li><b>Pre-render the pretty stuff.</b> Live polygons can't glow. Painting offline with additive light + bloom and shipping sheets looks far better and costs almost nothing at runtime.</li>
+    <li><b>Author everything on one fixed stage</b> and map it to real positions with anchors. Effects then work in any fight, any enemy size, any distance.</li>
+    <li><b>Make timing a single source of truth.</b> One table of total/hit/fps feeds both the renderer and the damage wait.</li>
+    <li><b>Keep a fallback.</b> If an asset is missing, show the old effect, never nothing, never a crash.</li>
+    <li><b>Preview outside the game.</b> Every tool writes a GIF over a stand-in battle scene. Most tweaks never needed a game launch.</li>
+    <li><b>Never redraw the character.</b> The rig only moves my layers, and generated scenes only place them.</li>
+    <li><b>Watch the pck size.</b> 95 effects × 3 layers of sheets adds up (~180 MB). Crop each layer to its box and pick px-per-unit per layer.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  RedHawk is my original character from <i>RedHawk: Origins</i>. Art, animation and visual design by me; code written with help from Claude (Anthropic's AI). Slay the Spire 2 belongs to Mega Crit; this is a fan mod.
+  The source is in this repo: VFX renderer in <code>tools/vfx_sheets.py</code> + <code>tools/scene_art.py</code>, runtime in <code>RedHawkMod/RedHawkModCode/Vfx/</code>.
+</div></footer>
+
+<button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light or dark theme">◐ Theme</button>
+<script>
+(function(){
+  var root=document.documentElement, key="rh-theme";
+  try{var saved=localStorage.getItem(key); if(saved) root.setAttribute("data-theme",saved);}catch(e){}
+  document.getElementById("themeBtn").addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    var next=cur==="dark"?"light":"dark"; root.setAttribute("data-theme",next);
+    try{localStorage.setItem(key,next);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

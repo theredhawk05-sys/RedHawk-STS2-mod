@@ -1,0 +1,14 @@
+{
+  "REDHAWKMOD-FLAME_TONIC.title": "Spiciest Ramen",
+  "REDHAWKMOD-FLAME_TONIC.description": "Apply {Burn} Burn to ALL enemies.",
+  "REDHAWKMOD-FEATHER_DRAUGHT.title": "Six-Legged Chicken",
+  "REDHAWKMOD-FEATHER_DRAUGHT.description": "Gain {Flight} Flight.",
+  "REDHAWKMOD-WARD_FLASK.title": "Dad's Burnt Eggs",
+  "REDHAWKMOD-WARD_FLASK.description": "Gain {Intercept} Intercept.",
+  "REDHAWKMOD-SCOUTS_DROP.title": "DNA Scan",
+  "REDHAWKMOD-SCOUTS_DROP.description": "Mark an enemy as a Weak Spot this turn and apply {Burn} Burn.",
+  "REDHAWKMOD-PILOT_LIGHT_VIAL.title": "Pilot Light Vial",
+  "REDHAWKMOD-PILOT_LIGHT_VIAL.description": "Gain Pilot Light {Simmer}: Retained Simmer cards gain extra Simmer each turn.",
+  "REDHAWKMOD-PHOENIX_ASH.title": "Phoenix Ash",
+  "REDHAWKMOD-PHOENIX_ASH.description": "Gain {Flight} Flight and {Intercept} Intercept."
+}

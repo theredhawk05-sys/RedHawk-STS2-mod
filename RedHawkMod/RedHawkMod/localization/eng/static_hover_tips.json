@@ -1,0 +1,16 @@
+{
+  "REDHAWKMOD-BURN.title": "Burn",
+  "REDHAWKMOD-BURN.description": "At the start of its turn, takes damage equal to its Burn, then loses a quarter of it, rounded down. At 5 it is Scorched: attacks deal 25% more to it. At 10 it is Blazing: each tick also puts 2 Burn on another enemy.",
+  "REDHAWKMOD-FLIGHT.title": "Flight",
+  "REDHAWKMOD-FLIGHT.description": "Each enemy attack hit against you deals half damage (rounded down) and uses 1 Flight.",
+  "REDHAWKMOD-INTERCEPT.title": "Intercept",
+  "REDHAWKMOD-INTERCEPT.description": "Each Intercept halves one enemy attack hit against you (with Flight too, the hit is cut to a quarter). The attacker gets Burn equal to a quarter of that hit (at least 1). You can hold up to 3. Any Intercept left after the enemy turn fades.",
+  "REDHAWKMOD-SIMMER.title": "Simmer",
+  "REDHAWKMOD-SIMMER.description": "Each turn this card is Retained, its damage or Block grows by its Simmer amount. The bonus resets when you play it.",
+  "REDHAWKMOD-THREAT.title": "Threat",
+  "REDHAWKMOD-THREAT.description": "How hard an enemy is about to attack, by damage: F (not attacking) = 0, E (1-5) = 1, D (6-10) = 2, C (11-15) = 3, B (16-25) = 4, A (26 or more) = 5.",
+  "REDHAWKMOD-WEAK_SPOT.title": "Weak Spot",
+  "REDHAWKMOD-WEAK_SPOT.description": "An enemy is a Weak Spot at 30% HP or less, with 5 or more Burn, or when marked this turn.",
+  "REDHAWKMOD-PILOT_LIGHT.title": "Pilot Light",
+  "REDHAWKMOD-PILOT_LIGHT.description": "At the end of your turn, your Retained Simmer cards grow by this much extra."
+}

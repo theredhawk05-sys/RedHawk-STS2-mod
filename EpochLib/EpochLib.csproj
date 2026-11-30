@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\RedHawkMod\Sts2PathDiscovery.props" />
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>EpochLib</AssemblyName>
+    <RootNamespace>EpochLib</RootNamespace>
+    <!-- EpochLib.xml gives mod creators tooltips; ship it next to the dll. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);MSB3270;CS1591</NoWarn>
+    <PathMap>$(MSBuildProjectDirectory)\=.\</PathMap>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="sts2" HintPath="$(Sts2DataDir)/sts2.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(Sts2DataDir)/0Harmony.dll" Private="false" />
+    <Reference Include="GodotSharp" HintPath="$(Sts2DataDir)/GodotSharp.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CopyToModsFolder" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath);EpochLib.json;$(TargetDir)EpochLib.xml" DestinationFolder="$(ModsPath)EpochLib/" />
+  </Target>
+</Project>

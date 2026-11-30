@@ -1,0 +1,12 @@
+{
+  "title": "RedHawk",
+  "description": "[h1]RedHawk: the hero with wings of fire[/h1]\nKoya Hidaki joins the Spire. RedHawk is a new playable character for Slay the Spire 2 with 95 cards, 13 relics, 6 potions and five original mechanics, all built around fire and flight.\n\n[h2]Five ways to fight[/h2]\n[list]\n[*][b]Burn[/b]: stack fire on enemies. At 5 Burn they are Scorched (your attacks hit 25% harder), at 10 Blazing (the fire spreads). Burn fades by a quarter each turn.\n[*][b]Flight[/b]: while you fly, every enemy hit is halved and spends one stack. Spend your Flight as ammo with Dive and Skyfall.\n[*][b]Intercept[/b]: burn incoming attacks out of the air. Each intercepted hit does 0 damage and sets the attacker on fire.\n[*][b]Simmer[/b]: hold cards in your hand. Every turn you keep them, they grow stronger.\n[*][b]Threat[/b]: read each enemy's next attack as a tier from F to A, find the Weak Spot and finish it.\n[/list]\nThe builds mix: Intercept feeds Burn, Simmer cards carry fire, and Threat finds Weak Spots on burning enemies.\n\n[h2]What's in it[/h2]\n[list]\n[*]95 cards, each with its own animated art and attack effect\n[*]13 relics, including a boss relic for every build, and 6 potions\n[*]Fully animated character: ground and flying idles, two attack animations, death and revive, shop and rest-site poses\n[*]His own energy counter, character select art and map marker\n[*]Sound effects, keyword visuals (Burn auras, a fire-shield ring for Intercept, Flight and Simmer popups)\n[*]Unique dialogue with every Ancient\n[*]Co-op team cards for multiplayer\n[*]Unlock timeline with 6 epochs\n[/list]\n\n[h2]Requirements[/h2]\n[list]\n[*]BaseLib\n[*]EpochLib\n[/list]\n\n[i]Early test version: numbers are still being tuned. Feedback on balance and bugs is welcome in the comments.[/i]",
+  "visibility": "friends_only",
+  "changeNote": "v0.3.2: full visual rework: all 95 cards have new painted card art with hover animations, and new in-combat effects. Balance pass: Intercept halves hits (a quarter with Flight), caps at 3 and fades each turn; Intercept cards can target any player; Flame Shield, Sear the Air, Wall of Flame, Blaze Net, Bullet Burn, Flame Screen, Ring of Fire, Nanobot Gauntlets, Stormfront and Shockwave retuned.",
+  "tags": [],
+  "dependencies": [
+    3737335127,
+    3847704961
+  ],
+  "contentDescriptors": []
+}
