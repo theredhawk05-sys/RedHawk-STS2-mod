@@ -1759,27 +1759,104 @@ def _outline(im):
 
 
 def _potion(kind, size=256):
+    """Potion icons, reworked 2026-11-30: each one is the book object its name says. Design space 100x100."""
     n = size * S; k = n / 100.0
     im = Image.new("RGBA", (n, n), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    col = {"flame_tonic": RED, "feather_draught": (230, 225, 210, 255), "ward_flask": ORANGE, "scouts_drop": (250, 220, 90, 255),
-           "pilot_light_vial": (110, 170, 255, 255), "phoenix_ash": (255, 90, 40, 255)}[kind]
-    d.rectangle([42 * k, 8 * k, 58 * k, 26 * k], fill=(150, 110, 70, 255))
-    d.polygon([(44 * k, 26 * k), (56 * k, 26 * k), (80 * k, 60 * k), (80 * k, 84 * k), (68 * k, 94 * k), (32 * k, 94 * k), (20 * k, 84 * k), (20 * k, 60 * k)], fill=(205, 225, 235, 200))
-    d.polygon([(26 * k, 62 * k), (74 * k, 62 * k), (76 * k, 84 * k), (66 * k, 90 * k), (34 * k, 90 * k), (24 * k, 84 * k)], fill=col)
-    cx, cy = 50 * k, 76 * k
-    if kind == "flame_tonic":
-        d.polygon([(cx, cy - 12 * k), (cx + 7 * k, cy + 4 * k), (cx - 7 * k, cy + 4 * k)], fill=HOT)
-    elif kind == "feather_draught":
-        d.line([(cx - 8 * k, cy + 6 * k), (cx + 8 * k, cy - 8 * k)], fill=(120, 90, 70, 255), width=int(2.5 * k))
-    elif kind == "ward_flask":
-        d.polygon([(cx - 9 * k, cy - 8 * k), (cx + 9 * k, cy - 8 * k), (cx + 9 * k, cy + 2 * k), (cx, cy + 10 * k), (cx - 9 * k, cy + 2 * k)], fill=HOT)
-    elif kind == "scouts_drop":
-        d.ellipse([cx - 9 * k, cy - 9 * k, cx + 9 * k, cy + 9 * k], outline=DARK, width=int(2.5 * k)); d.ellipse([cx - 3 * k, cy - 3 * k, cx + 3 * k, cy + 3 * k], fill=DARK)
-    elif kind == "pilot_light_vial":
-        d.ellipse([cx - 5 * k, cy - 5 * k, cx + 5 * k, cy + 7 * k], fill=HOT)
-    elif kind == "phoenix_ash":
-        d.polygon([(cx, cy - 12 * k), (cx + 4 * k, cy - 2 * k), (cx + 12 * k, cy), (cx + 4 * k, cy + 3 * k), (cx, cy + 12 * k), (cx - 4 * k, cy + 3 * k), (cx - 12 * k, cy), (cx - 4 * k, cy - 2 * k)], fill=HOT)
-    return im.filter(ImageFilter.GaussianBlur(S * 0.4)).resize((size, size), Image.LANCZOS)
+    INK = (34, 18, 16, 255)
+    def P(pts): return [(x * k, y * k) for x, y in pts]
+    def el(x0, y0, x1, y1, fill, outline=None, w=0): d.ellipse([x0 * k, y0 * k, x1 * k, y1 * k], fill=fill, outline=outline, width=int(w * k))
+    def poly(pts, fill, outline=None): d.polygon(P(pts), fill=fill, outline=outline)
+    def ln(pts, fill, w): d.line(P(pts), fill=fill, width=max(1, int(w * k)), joint="curve")
+    def rr(x0, y0, x1, y1, r, fill, outline=None, w=0): d.rounded_rectangle([x0 * k, y0 * k, x1 * k, y1 * k], radius=int(r * k), fill=fill, outline=outline, width=int(w * k))
+    def arc(x0, y0, x1, y1, a0, a1, fill, w): d.arc([x0 * k, y0 * k, x1 * k, y1 * k], a0, a1, fill=fill, width=int(w * k))
+    def flame(cx, by, h, w, outer, inner):
+        poly([(cx, by - h), (cx + w * .55, by - h * .45), (cx + w * .5, by - h * .1), (cx, by), (cx - w * .5, by - h * .1), (cx - w * .55, by - h * .45)], outer)
+        poly([(cx, by - h * .6), (cx + w * .28, by - h * .3), (cx, by - h * .05), (cx - w * .28, by - h * .3)], inner)
+    def wave(x0, x1, y, amp, fill, w, steps=14, phase=0.0):
+        ln([(x0 + (x1 - x0) * i / steps, y + amp * math.sin(phase + i * 1.4)) for i in range(steps + 1)], fill, w)
+    def feather(base, ang, length, width, body, tip, tipfrac=.3):
+        bx, by = base; ca, sa = math.cos(ang), math.sin(ang)
+        def at(t, s): return (bx + ca * t * length - sa * s * width, by + sa * t * length + ca * s * width)
+        ts = [i / 10 for i in range(11)]
+        side = [at(t, math.sin(math.pi * t ** .75) ** .5) for t in ts]
+        other = [at(t, -math.sin(math.pi * t ** .75) ** .5 * .8) for t in reversed(ts)]
+        poly(side + other, body)
+        poly([q for t, q in zip(ts, side) if t >= 1 - tipfrac] + [q for t, q in zip(list(reversed(ts)), other) if t >= 1 - tipfrac], tip)
+        ln([at(0, 0), at(.9, 0)], (110, 26, 18, 255), 1.0)
+    if kind == "flame_tonic":  # Spiciest Ramen: red-hot broth, chillies, chopsticks, steam that turns into fire
+        for x, h in ((34, 26), (50, 34), (66, 24)):
+            flame(x, 44, h, 13, (240, 120, 30, 230), (255, 220, 90, 255))
+        ln([(58, 8), (88, 44)], (150, 100, 60, 255), 3.4); ln([(66, 6), (92, 40)], (170, 116, 70, 255), 3.4)
+        el(8, 40, 92, 58, (40, 14, 10, 255))
+        poly([(8, 49), (92, 49), (84, 74), (68, 88), (32, 88), (16, 74)], (200, 40, 30, 255))
+        for x in range(22, 82, 12): poly([(x, 60), (x + 5, 66), (x, 72), (x - 5, 66)], (250, 236, 220, 255))
+        rr(34, 86, 66, 94, 3, (150, 30, 22, 255))
+        el(12, 42, 88, 56, (180, 30, 20, 255))
+        for i, y in enumerate((46, 49.5, 53)): wave(22, 78, y, 1.6, (250, 214, 130, 255), 2.0, phase=i)
+        poly([(56, 44), (70, 42), (75, 46), (60, 50)], (230, 40, 30, 255)); ln([(70, 42), (74, 39)], (60, 140, 50, 255), 1.6)
+        poly([(28, 46), (40, 43), (44, 47), (32, 51)], (235, 60, 25, 255)); ln([(40, 43), (43, 40)], (60, 140, 50, 255), 1.6)
+        el(44, 44, 54, 50, (250, 248, 238, 255)); el(47, 45.5, 51, 48.5, (250, 190, 40, 255))
+    elif kind == "feather_draught":  # Six-Legged Chicken: roast chicken with SIX drumsticks, feathers lifting off
+        feather((70, 32), -math.pi / 2.6, 30, 6, (196, 44, 32, 255), GOLD)
+        feather((24, 30), -math.pi / 1.6, 26, 5, (230, 225, 210, 255), (200, 196, 182, 255))
+        el(8, 82, 92, 96, (226, 230, 236, 255), outline=(150, 156, 166, 255), w=1.5)
+        legs = [(18, 70, -150), (24, 80, 165), (36, 86, 120), (64, 86, 60), (76, 80, 15), (82, 70, -30)]
+        for x, y, a in legs:
+            r = math.radians(a); ex, ey = x + math.cos(r) * 14, y + math.sin(r) * 9
+            ln([(x, y), (ex, ey)], (176, 96, 40, 255), 7)
+            el(ex - 4, ey - 3.5, ex + 4, ey + 3.5, (246, 236, 214, 255))
+        el(16, 46, 84, 88, (186, 104, 40, 255))
+        el(22, 48, 76, 78, (212, 136, 60, 255))
+        el(30, 52, 58, 66, (236, 176, 96, 255))
+        for x, y in ((40, 74), (56, 70), (64, 58)): ln([(x - 3, y), (x + 3, y - 2)], (150, 76, 30, 255), 1.4)
+    elif kind == "ward_flask":  # Dad's Burnt Eggs: a frying pan held up like a shield, two charred eggs, smoke
+        for x in (34, 52, 68):
+            ln([(x, 30), (x - 4, 22), (x + 3, 14), (x - 2, 6)], (120, 120, 120, 170), 3)
+        ln([(78, 70), (98, 88)], (40, 34, 34, 255), 8); ln([(90, 81), (97, 87)], (90, 60, 40, 255), 7)
+        el(6, 30, 86, 98, (38, 38, 42, 255), outline=(90, 92, 100, 255), w=3)
+        el(12, 36, 80, 92, (58, 58, 64, 255))
+        for cx, cy in ((34, 58), (58, 70)):
+            poly([(cx - 16, cy), (cx - 12, cy - 10), (cx - 2, cy - 14), (cx + 10, cy - 12), (cx + 16, cy - 2), (cx + 12, cy + 10), (cx, cy + 14), (cx - 12, cy + 10)], (34, 24, 18, 255))
+            poly([(cx - 12, cy), (cx - 9, cy - 8), (cx - 1, cy - 11), (cx + 8, cy - 9), (cx + 12, cy - 1), (cx + 9, cy + 7), (cx, cy + 10), (cx - 9, cy + 7)], (226, 212, 180, 255))
+            el(cx - 6, cy - 6, cx + 6, cy + 6, (150, 90, 20, 255)); el(cx - 4, cy - 5, cx + 3, cy + 2, (210, 130, 30, 255))
+            el(cx - 9, cy + 2, cx - 4, cy + 6, (60, 40, 26, 255)); el(cx + 5, cy - 7, cx + 9, cy - 3, (60, 40, 26, 255))
+        arc(12, 36, 80, 92, 200, 250, (130, 134, 144, 255), 2)
+    elif kind == "scouts_drop":  # DNA Scan: a double helix inside the Watch's red target reticle, scan line sweeping
+        el(8, 8, 92, 92, (14, 34, 38, 235), outline=(90, 200, 200, 255), w=2)
+        for i in range(13):
+            t = i / 12; y = 16 + t * 68; ph = t * math.pi * 2.4
+            ln([(50 + 18 * math.sin(ph), y), (50 - 18 * math.sin(ph), y)], (90, 200, 200, 200), 1.6)
+        for sgn, col in ((1, (120, 240, 230, 255)), (-1, (250, 120, 90, 255))):
+            ln([(50 + sgn * 18 * math.sin(j / 40 * math.pi * 2.4), 16 + j / 40 * 68) for j in range(41)], col, 3.2)
+        for a0 in (20, 110, 200, 290): arc(14, 14, 86, 86, a0, a0 + 50, RED, 4)
+        for a, b in (((50, 2), (50, 16)), ((50, 84), (50, 98)), ((2, 50), (16, 50)), ((84, 50), (98, 50))): ln([a, b], RED, 3)
+        rr(14, 56, 86, 59, 1, (150, 255, 240, 170))
+        poly([(68, 20), (80, 40), (74, 40), (72, 36), (64, 36), (62, 40), (56, 40)], (255, 220, 90, 255)); poly([(68, 27), (70, 32), (66, 32)], (14, 34, 38, 255))
+    elif kind == "pilot_light_vial":  # Pilot Light Vial: a corked glass vial keeping one small blue flame alive
+        glow = Image.new("RGBA", im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
+        gd.ellipse([24 * k, 40 * k, 76 * k, 96 * k], fill=(80, 150, 255, 120)); im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(8 * k)))
+        rr(38, 4, 62, 20, 4, (170, 120, 76, 255)); ln([(41, 9), (59, 9)], (140, 96, 58, 255), 1.4); ln([(41, 14), (59, 14)], (140, 96, 58, 255), 1.4)
+        rr(34, 18, 66, 24, 2, (190, 210, 222, 255))
+        poly([(38, 24), (62, 24), (62, 42), (80, 62), (80, 84), (70, 96), (30, 96), (20, 84), (20, 62), (38, 42)], (150, 196, 230, 235), outline=(220, 236, 246, 255))
+        poly([(24, 64), (76, 64), (76, 84), (68, 92), (32, 92), (24, 84)], (40, 70, 140, 235))
+        rr(36, 86, 64, 92, 2, (70, 74, 86, 255)); rr(47, 80, 53, 87, 1, (110, 114, 126, 255))
+        flame(50, 81, 30, 20, (60, 120, 255, 255), (170, 230, 255, 255))
+        ln([(26, 64), (26, 82)], (255, 255, 255, 170), 2.4); ln([(42, 28), (42, 40)], (255, 255, 255, 150), 2)
+    elif kind == "phoenix_ash":  # Phoenix Ash: a dish of grey ash, embers still glowing, a fire feather rising out of it
+        glow = Image.new("RGBA", im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
+        gd.ellipse([20 * k, 8 * k, 80 * k, 70 * k], fill=(255, 120, 40, 120)); im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(9 * k)))
+        feather((40, 66), -math.pi / 2.35, 58, 12, (220, 60, 30, 255), GOLD)
+        for x, y, r in ((24, 40, 2.2), (72, 30, 2.6), (64, 14, 1.8), (30, 22, 1.6), (78, 52, 1.8)):
+            el(x - r, y - r, x + r, y + r, (255, 190, 70, 255))
+        el(8, 76, 92, 96, (120, 80, 50, 255)); el(12, 74, 88, 88, (150, 104, 64, 255))
+        poly([(16, 80), (28, 66), (42, 62), (58, 62), (72, 66), (84, 80)], (150, 146, 140, 255))
+        poly([(26, 74), (36, 66), (50, 64), (64, 66), (74, 74)], (186, 182, 176, 255))
+        for x, y in ((34, 74), (50, 70), (62, 75), (44, 78), (70, 79)):
+            el(x - 2.4, y - 1.6, x + 2.4, y + 1.6, (255, 120, 40, 255)); el(x - 1, y - .8, x + 1, y + .8, (255, 230, 140, 255))
+    out = im.filter(ImageFilter.GaussianBlur(S * 0.4)).resize((size, size), Image.LANCZOS)
+    a = out.split()[3].point(lambda v: 255 if v > 40 else 0).filter(ImageFilter.MaxFilter(5))
+    base = Image.new("RGBA", out.size, (0, 0, 0, 0)); base.paste(INK, mask=a)
+    base.alpha_composite(out); return base
 
 
 RELIC_ART = ["koujis_watch", "cinder_charm", "hawks_feather", "heat_plate", "sitting_stone", "gem_fragment"]
@@ -1802,6 +1879,21 @@ def make_items(sheet=None):
             x, y = 10 + (i % 6) * (W + 10), 10 + (i // 6) * (W + 30)
             out.paste(t, (x, y), t); d.text((x, y + W + 4), label, fill=(240, 230, 220, 255))
         out.save(sheet)
+
+
+def make_potions(sheet=None, save=True):
+    """Only the 6 potion icons (--potions <sheet> [--preview]); never touches card or relic art."""
+    tiles = []
+    for pn in POTION_ART:
+        im = _potion(pn)
+        if save:
+            im.save(os.path.join(ROOT, "potions", pn + ".png")); _outline(im).save(os.path.join(ROOT, "potions", "outline", pn + ".png"))
+        tiles.append((pn, im, im.resize((64, 64), Image.LANCZOS)))
+    if sheet:
+        W = 256; out = Image.new("RGBA", (6 * (W + 10) + 10, W + 110), (24, 24, 28, 255)); d = ImageDraw.Draw(out)
+        for i, (label, t, sm) in enumerate(tiles):
+            x = 10 + i * (W + 10); out.paste(t, (x, 10), t); out.paste(sm, (x + 96, W + 14), sm); d.text((x, W + 90), label, fill=(240, 230, 220, 255))
+        out.convert("RGB").save(sheet)
 
 
 def make_boss_relics(sheet=None):
@@ -1841,6 +1933,8 @@ def main():
         make_relics(sys.argv[sys.argv.index("--relics") + 1], save="--preview" not in sys.argv); return
     if "--sheet" in sys.argv:
         sheet = sys.argv[sys.argv.index("--sheet") + 1]
+    if "--potions" in sys.argv:
+        make_potions(sys.argv[sys.argv.index("--potions") + 1], save="--preview" not in sys.argv); return
     if "--boss-relics" in sys.argv:
         make_boss_relics(sys.argv[sys.argv.index("--boss-relics") + 1]); return
     if "--items" in sys.argv:

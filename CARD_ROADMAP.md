@@ -208,3 +208,10 @@ Rules in `Logic/ItemRules.cs`, tests first in `ItemRulesTests.cs` (871 pass). Lo
 - Boss **7 AM Sharp** (`five_hour_candle`, Simmer): draw 2 more on turn 1; Simmer growth x2. Icon: dented alarm clock at seven.
 - Boss **Shattered Watch** (`anomaly_tracker`, Threat): Weak Spot at 50%; +2 Flight the first time each enemy is a Weak Spot (checked on turn start, enemy damage, Burn/Mark changes). Turn-start Block removed.
 Risks to check: a 0-damage hit may skip `AfterDamageReceived` (Melted Bullet would then not use the stack or apply Burn); intent previews can show 0 while the bullet is ready; Hawk's Feather re-takeoff after the heavy hurt.
+
+## 6u. Kouji companion + keyword guide (2026-11-30, v0.5.0, implemented, needs in-game verification)
+- **Kouji's Perch** (`Kouji/KoujisPerch.cs`, shared event, every character, like Byrdonis Nest): not offered if anyone has a pet or Kouji. *Take him along* = **Kouji** relic + **Kouji, Shield!**; *Leave him be* = +7 Max HP.
+- **Kouji** (`KoujiCompanion`, Event relic pool): he perches beside you as a pet every combat (`KoujiPet`, scene `scenes/creature_visuals/kouji_pet.tscn`, user's side view flipped to face enemies, idle bob).
+- **Kouji, Shield!** (`KoujiShield`, Event card pool = colorless): 1 Energy Skill, gain 30 Block (+10 upgraded), Exhaust. Art: hex barrier dome (`scene_art.kouji_shield`); event picture `images/events/koujis_perch.png`; all made by `python tools/kouji_art.py`.
+- Numbers live in `Logic/KoujiRules.cs` (tests `KoujiRulesTests`).
+- Keyword tooltips rewritten shorter (static_hover_tips.json); same rules. Workshop guide image `workshop/showcase/12_how_to_play.png` (+ previews jpg) from those tooltips: `python tools/make_workshop_art.py --guide`.

@@ -37,5 +37,8 @@
   "REDHAWKMOD-FIVE_HOUR_CANDLE.flavor": "\"But I have school—\"\n\"No buts. Seven.\"",
   "REDHAWKMOD-ANOMALY_TRACKER.title": "Shattered Watch",
   "REDHAWKMOD-ANOMALY_TRACKER.description": "Enemies are a Weak Spot at {Percent}% HP or less.\nThe first time each enemy becomes a Weak Spot, gain {Flight} Flight.",
-  "REDHAWKMOD-ANOMALY_TRACKER.flavor": "It shattered on a wolf's jaw. Then the talons came, and he was already behind it."
+  "REDHAWKMOD-ANOMALY_TRACKER.flavor": "It shattered on a wolf's jaw. Then the talons came, and he was already behind it.",
+  "REDHAWKMOD-KOUJI_COMPANION.title": "Kouji",
+  "REDHAWKMOD-KOUJI_COMPANION.description": "At the start of each combat, Kouji perches beside you.",
+  "REDHAWKMOD-KOUJI_COMPANION.flavor": "\"Lesson one: never thank me. It's embarrassing for both of us.\""
 }

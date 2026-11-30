@@ -3242,7 +3242,57 @@ BATCH4 = ["ankokus_shadow", "crack_the_gem", "gem_smash", "hawks_eye", "hold_the
           "sunpo_gem", "tailwind", "thermal", "threat_assessment", "threat_check", "threat_scanner", "wingspan"]
 
 
+def _hex_dome(s, c, r, u, col, a):
+    """Kouji's Barrier: a dome of hexagons (same look as the Kouji's Barrier relic)."""
+    s.radial(c, r, col, .18 * a, squash=.9)
+    s.ring(c, r, 1.6, (200, 235, 255), .8 * a, add=True, a0=180, a1=360, blur=.4)
+    hr = r / 6
+    for row in range(-6, 1):
+        for q in range(-7, 8):
+            hx = c[0] + q * hr * 1.75 + (row % 2) * hr * .875
+            hy = c[1] + row * hr * 1.5
+            if math.hypot(hx - c[0], hy - c[1]) > r - hr * .6: continue
+            shine = .25 + .35 * max(0, osc(u, 1, (q * .07 + row * .11)))
+            pts = [(hx + hr * .9 * math.cos(math.radians(30 + 60 * k)), hy + hr * .9 * math.sin(math.radians(30 + 60 * k))) for k in range(7)]
+            s.line(pts, .45, (190, 230, 255), shine * a, add=True)
+
+
+def kouji_shield(s, u):
+    """Kouji, Shield!: Kouji lands wings-out in front of you and the hex barrier slams down; shots splash off it."""
+    s.vgrad([(0, (18, 22, 40)), (.7, (34, 30, 48)), (.71, (26, 22, 30)), (1, (14, 12, 18))])
+    c = (66, 80)
+    s.glow((66, 56), 60, (120, 190, 255), .55)
+    _hex_dome(s, c, 52, u, (110, 180, 255), 1.0)
+    s.sprite(kouji("front"), (66, 82 + .6 * osc(u, 1)), 52, anchor=(.5, 1), rim=(170, 220, 255), rim_a=.9)
+    for j in range(4):   # shots hitting the dome and splashing
+        rr = random.Random(140 + j); t = (u + j / 4) % 1
+        ang = math.radians(rr.uniform(200, 340)); hit = (c[0] + 52 * math.cos(ang), c[1] + 52 * math.sin(ang))
+        if t < .45:
+            k = t / .45; d = 40 * (1 - k)
+            p = (hit[0] + d * math.cos(ang), hit[1] + d * math.sin(ang))
+            s.line([(p[0] + 6 * math.cos(ang), p[1] + 6 * math.sin(ang)), p], 1.1, (230, 200, 200), .8)
+        else:
+            k = (t - .45) / .55
+            s.glow(hit, 4 + 8 * k, (170, 220, 255), 1 - k)
+            s.ring(hit, 2 + 6 * k, .6, (220, 245, 255), 1 - k, add=True)
+    s.embers(141, 14, u, (10, 10, 122, 100), col=(170, 220, 255), rise=18)
+
+
+def koujis_perch(s, u=0.0):
+    """Kouji's Perch (event): a small white bird glaring down from a broken lamp post at dusk."""
+    s.vgrad([(0, (40, 46, 90)), (.5, (200, 110, 90)), (.72, (240, 160, 100)), (.73, (40, 34, 40)), (1, (20, 16, 22))])
+    skyline(s, 9, 73, 8, 26, (30, 26, 36))
+    s.glow((104, 60), 40, (255, 190, 120), .5)
+    s.poly([(58, 100), (62, 100), (61.2, 40), (58.8, 40)], (50, 50, 56), outline=(14, 12, 16), ow=.6)   # bent lamp post
+    s.poly([(58.8, 40), (61.2, 40), (78, 31), (77, 29.6)], (50, 50, 56), outline=(14, 12, 16), ow=.6)
+    s.poly([(74, 31), (82, 31), (80, 35), (76, 35)], (70, 70, 76), outline=(14, 12, 16), ow=.5)         # cracked lamp
+    s.line([(77, 33), (78.5, 34.5), (77.5, 35)], .3, (20, 20, 24))
+    s.sprite(kouji("side"), (72, 30.6), 24, flip=True, anchor=(.5, 1), rim=(255, 200, 150), rim_a=.45, shadow=False)
+    s.embers(9, 10, u, (10, 10, 122, 100), col=(255, 210, 160), rise=10)
+
+
 CARDS = {
+    "kouji_shield": kouji_shield,
     "koujis_tip": koujis_tip, "deep_focus": deep_focus, "steady_breath": steady_breath, "final_gem": final_gem,
     "stare_down": stare_down, "full_scan": full_scan, "phoenix_rebirth": phoenix_rebirth, "talon_flurry": talon_flurry,
     "blaze_net": blaze_net, "rallying_flame": rallying_flame, "gathering_blast": gathering_blast, "everburn": everburn,

@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = os.path.join(ROOT, "RedHawkMod", "RedHawkMod", "images")
 LOC = os.path.join(ROOT, "RedHawkMod", "RedHawkMod", "localization", "eng")
 OUT = os.path.join(ROOT, "workshop")
-ORA = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/Downloads/RedHawk STS2 idle.ora")
+ORA = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else os.path.expanduser("~/Downloads/RedHawk STS2 idle.ora")
 F = "C:/Windows/Fonts/"
 TITLE, BOLD, BODY = F + "impact.ttf", F + "seguibl.ttf", F + "segoeuib.ttf"
 GOLD, ORANGE, CREAM = (255, 196, 70), (255, 128, 40), (255, 238, 214)
@@ -151,6 +151,40 @@ def items():
     save_under(im, os.path.join(OUT, "showcase", "04_relics_potions.png"), 8_000_000)
 
 
+GUIDE = [("BURN", "burn_power"), ("FLIGHT", "flight_power"), ("INTERCEPT", "fire_intercept_power"),
+         ("SIMMER", "pilot_light_power"), ("THREAT", "threat_scanner_power")]
+
+
+def wrap(s, f, width):
+    out = []
+    for para in s.splitlines():
+        line = ""
+        for w in para.split():
+            t = (line + " " + w).strip()
+            if f.getlength(t) > width and line: out.append(line); line = w
+            else: line = t
+        out.append(line)
+    return out
+
+
+def how_to_play():
+    """Keyword glossary for the Workshop page. Text comes from the in-game tooltips (static_hover_tips.json), so they match."""
+    im = backdrop(1920, 1080, 11); tips = loc("static_hover_tips.json"); body = font(BODY, 25)
+    text(im, (960, 24), "HOW TO PLAY REDHAWK", font(TITLE, 104), GOLD, "ma", 5)
+    d = ImageDraw.Draw(im)
+    for i, (name, icon) in enumerate(GUIDE):
+        col, row = i % 2, i // 2
+        x, y = (70 + col * 920, 168 + row * 300) if i < 4 else (530, 768)
+        d.rounded_rectangle((x, y, x + 860, y + 276), 18, fill=(20, 8, 6, 200), outline=(255, 150, 60), width=3)
+        ic = Image.open(os.path.join(IMG, "powers", "big", icon + ".png")).convert("RGBA").resize((96, 96), Image.LANCZOS)
+        im.alpha_composite(ic, (x + 20, y + 18))
+        text(im, (x + 132, y + 30), name, font(TITLE, 58), ORANGE, stroke=4, glow=False)
+        for j, ln in enumerate(wrap(tips[f"REDHAWKMOD-{name}.description"], body, 810)[:6]):
+            text(im, (x + 26, y + 124 + j * 33), ln, body, CREAM, stroke=2, glow=False)
+    save_under(im, os.path.join(OUT, "showcase", "12_how_to_play.png"), 8_000_000)
+
+
 if __name__ == "__main__":
     os.makedirs(os.path.join(OUT, "showcase"), exist_ok=True)
-    c = character(); preview(c); hero(c); builds(); gallery(); items()
+    if "--guide" in sys.argv: how_to_play(); sys.exit()
+    c = character(); preview(c); hero(c); builds(); gallery(); items(); how_to_play()

@@ -1,0 +1,10 @@
+{
+  "REDHAWKMOD-KOUJIS_PERCH.title": "Kouji's Perch",
+  "REDHAWKMOD-KOUJIS_PERCH.pages.INITIAL.description": "A small white bird sits on a broken lamp post, glaring at you like you owe him money.\n\n\"You. Yes, you. The one who just tripped over a rock.\"\n\nHe hops down.\n\n\"Lesson one: you're going to die out here. Lesson two: I can fix that. Probably.\"",
+  "REDHAWKMOD-KOUJIS_PERCH.pages.INITIAL.options.TAKE.title": "Take him along",
+  "REDHAWKMOD-KOUJIS_PERCH.pages.INITIAL.options.TAKE.description": "Obtain Kouji. Add Kouji, Shield! to your deck.",
+  "REDHAWKMOD-KOUJIS_PERCH.pages.INITIAL.options.LEAVE.title": "Leave him be",
+  "REDHAWKMOD-KOUJIS_PERCH.pages.INITIAL.options.LEAVE.description": "Gain {MaxHp} Max HP.",
+  "REDHAWKMOD-KOUJIS_PERCH.pages.TAKE.description": "Kouji lands on your shoulder. Talons. Sharp ones.\n\n\"Don't look so happy. I'm only coming because you'd be dead by the next door.\"\n\nHe doesn't get off your shoulder.",
+  "REDHAWKMOD-KOUJIS_PERCH.pages.LEAVE.description": "You walk away.\n\nBONK!\n\nA pebble hits the back of your head. \"Rude.\"\n\nWhen you turn around, the lamp post is empty. You feel... sturdier? Weird bird."
+}

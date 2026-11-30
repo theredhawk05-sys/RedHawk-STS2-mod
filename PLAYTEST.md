@@ -118,3 +118,12 @@ Cards: Talon Dash, Swoop, Talon Flurry, Scan Strike, Pick Your Moment, Gem Smash
 Too strong:
 Too weak / never picked:
 Fights that felt bad:
+
+## Kouji companion (v0.5.0)
+- [ ] Kouji's Perch shows up in a run (any character), picture fits the event screen
+- [ ] Take him along: Kouji relic + Kouji, Shield! added; Leave him be: +7 Max HP
+- [ ] Kouji stands beside you in combat, faces the enemies, bobs, can't be targeted
+- [ ] Kouji, Shield! costs 1, gives 30 Block (40 upgraded), exhausts; card art shows
+- [ ] Event never appears with Byrdpip/Osty or a second time
+- [ ] Co-op: Kouji spawns for the right player
+- [ ] New keyword tooltips read well and fit their boxes

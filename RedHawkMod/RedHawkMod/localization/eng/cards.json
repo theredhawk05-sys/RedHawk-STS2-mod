@@ -2,8 +2,7 @@
   "REDHAWKMOD-FIREBALL.title": "Fireball",
   "REDHAWKMOD-FIREBALL.description": "Deal {Damage:diff()} damage.\nApply {Burn:diff()} Burn.",
   "REDHAWKMOD-FLAME_SHIELD.title": "Flame Shield",
-  "REDHAWKMOD-FLAME_SHIELD.description": "Gain {Block:diff()} Block.
-When attacked this turn, deal {DamageBack:diff()} damage back.",
+  "REDHAWKMOD-FLAME_SHIELD.description": "Gain {Block:diff()} Block.\nWhen attacked this turn, deal {DamageBack:diff()} damage back.",
   "REDHAWKMOD-IGNITE.title": "Ignite",
   "REDHAWKMOD-IGNITE.description": "Apply {Burn:diff()} Burn.\nDraw {Cards:diff()} {Cards:plural:card|cards}.",
   "REDHAWKMOD-TALON_DASH.title": "Talon Dash",
@@ -189,5 +188,7 @@ When attacked this turn, deal {DamageBack:diff()} damage back.",
   "REDHAWKMOD-RALLYING_FLAME.title": "Lead With Your Heart",
   "REDHAWKMOD-RALLYING_FLAME.description": "ALL players gain {Energy:energyIcons()} and draw {Cards:diff()} {Cards:plural:card|cards}.",
   "REDHAWKMOD-PHOENIX_EMBERS.title": "Phoenix Embers",
-  "REDHAWKMOD-PHOENIX_EMBERS.description": "ALL players heal {Heal:diff()} HP."
+  "REDHAWKMOD-PHOENIX_EMBERS.description": "ALL players heal {Heal:diff()} HP.",
+  "REDHAWKMOD-KOUJI_SHIELD.title": "Kouji, Shield!",
+  "REDHAWKMOD-KOUJI_SHIELD.description": "Gain {Block:diff()} Block."
 }
