@@ -1,9 +1,9 @@
-﻿{
+{
   "id": "RedHawkMod",
   "name": "RedHawk",
   "author": "RedHawk",
   "description": "RedHawk, a new playable character built around Burn and Flight.",
-  "version": "v0.3.2",
+  "version": "v0.4.0",
   "min_game_version": "0.107.0",
   "has_pck": true,
   "has_dll": true,

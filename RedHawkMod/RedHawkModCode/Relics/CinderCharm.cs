@@ -1,31 +1,25 @@
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.ValueProps;
 using RedHawkMod.RedHawkModCode.Logic;
-using RedHawkMod.RedHawkModCode.Powers;
-using RedHawkMod.RedHawkModCode.Threat;
 
 namespace RedHawkMod.RedHawkModCode.Relics;
 
-/// <summary>Burn: on the first turn of combat, every enemy gets Burn.</summary>
+/// <summary>Dad's Coffee Mug (key cinder_charm): on turn 3 of each combat ("working late"), gain Energy and draw.</summary>
 public sealed class CinderCharm : RedHawkModRelic
 {
     public override RelicRarity Rarity => RelicRarity.Common;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Burn", 3m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Turn", 3m), new EnergyVar(1), new CardsVar(1)];
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
         if (player != Owner || Owner.Creature.CombatState == null) return;
-        if (!ItemRules.IsFirstRound(Owner.Creature.CombatState.RoundNumber)) return;
+        if (!ItemRules.IsRound(Owner.Creature.CombatState.RoundNumber, (int)DynamicVars["Turn"].BaseValue)) return;
         Flash();
-        foreach (var enemy in Owner.Creature.CombatState.HittableEnemies.ToList())
-            await PowerCmd.Apply<BurnPower>(choiceContext, enemy, DynamicVars["Burn"].BaseValue, Owner.Creature, null);
+        await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
+        await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
     }
 }

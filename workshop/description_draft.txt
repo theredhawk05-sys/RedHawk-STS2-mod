@@ -1,4 +1,6 @@
 [h1]RedHawk: the hero of wings and fire[/h1]
+[b]Work in progress![/b] RedHawk is still being built and balanced, and I'm actively looking for notes on how to improve it: balance, bugs, cards or relics that feel off, art, anything. Please leave them in the comments, I read every one.
+
 Koya Hidaki joins the Spire. RedHawk is a new playable character for Slay the Spire 2: 95 cards, 13 relics, 6 potions and five original mechanics built around fire and flight, with hand-made art, a fully animated body and a unique effect on every card.
 
 [h2]Who is RedHawk?[/h2]
@@ -41,4 +43,5 @@ Art, animation and visual design by me; Claude (AI) helped with the coding.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3847704961]EpochLib[/url]
 [/list]
 
-[i]Early test version: numbers are still being tuned. Feedback on balance and bugs is welcome in the comments.[/i]
+[h2]Work in progress: help me improve it[/h2]
+This mod is a WIP. Numbers are still being tuned and new things are still being added. If something feels too strong, too weak, confusing or broken, or you have an idea that would make RedHawk more fun, tell me in the comments. All notes on improvement are welcome.

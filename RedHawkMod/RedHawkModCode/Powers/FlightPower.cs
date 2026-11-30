@@ -66,6 +66,9 @@ public sealed class FlightPower : RedHawkModPower
         Flash();
         RedHawkVfx.Spawn(VfxKind.FlightAbsorb, Owner, Owner);
         FlightPopup.Show(Owner, saved);
+        var feather = Relics.RedHawkModRelic.Held<Relics.HawksFeather>(Owner);
+        bool catchFall = feather?.WillCatch(Amount) == true;
         await PowerCmd.Decrement(this);
+        if (catchFall) await feather!.Catch(choiceContext);
     }
 }

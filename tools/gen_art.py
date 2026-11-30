@@ -1607,62 +1607,148 @@ def _poly(d, k, pts, fill, outline=None, w=0):
 
 
 def _icon(kind, size):
+    """Relic icons, reworked 2026-11-30 (CARD_ROADMAP 6x): each one is a book object. Design space 100x100."""
     n = size * S; k = n / 100.0
     im = Image.new("RGBA", (n, n), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    def el(x0, y0, x1, y1, fill): d.ellipse([x0 * k, y0 * k, x1 * k, y1 * k], fill=fill)
-    if kind == "koujis_watch":
-        el(18, 18, 82, 82, GOLD); el(24, 24, 76, 76, (40, 28, 24, 255)); el(28, 28, 72, 72, (250, 240, 215, 255))
-        d.line([(50 * k, 50 * k), (50 * k, 32 * k)], fill=DARK, width=int(4 * k)); d.line([(50 * k, 50 * k), (62 * k, 56 * k)], fill=RED, width=int(4 * k))
-        d.rectangle([44 * k, 8 * k, 56 * k, 18 * k], fill=GOLD)
-    elif kind == "cinder_charm":
-        d.line([(50 * k, 6 * k), (50 * k, 30 * k)], fill=(120, 80, 50, 255), width=int(3 * k))
-        el(24, 30, 76, 82, (60, 52, 50, 255)); el(30, 36, 70, 76, RED); el(38, 44, 62, 68, ORANGE); el(44, 50, 56, 62, HOT)
-    elif kind == "hawks_feather":
-        _poly(d, k, [(22, 86), (30, 56), (44, 30), (66, 12), (82, 14), (80, 36), (66, 62), (44, 78)], (190, 60, 40, 255))
-        _poly(d, k, [(34, 70), (46, 44), (66, 22), (74, 22), (64, 48), (46, 68)], (240, 140, 60, 255))
-        d.line([(20 * k, 90 * k), (76 * k, 18 * k)], fill=(250, 235, 200, 255), width=int(3 * k))
-    elif kind == "heat_plate":
-        d.rounded_rectangle([16 * k, 14 * k, 84 * k, 86 * k], radius=int(12 * k), fill=(90, 90, 96, 255))
-        d.rounded_rectangle([22 * k, 20 * k, 78 * k, 80 * k], radius=int(8 * k), fill=(130, 130, 138, 255))
-        el(36, 34, 66, 64, (30, 24, 24, 255)); el(40, 38, 62, 60, ORANGE); el(46, 44, 58, 56, HOT)
-    elif kind == "sitting_stone":
-        el(16, 60, 84, 90, (90, 88, 86, 255)); el(26, 40, 74, 72, (120, 118, 114, 255)); el(36, 22, 66, 50, (150, 146, 140, 255))
-        el(44, 12, 58, 26, ORANGE)
-    elif kind == "gem_fragment":
-        # purple like the Sunpo Gem (same hue as the gem cards' GEM)
+    INK = (34, 18, 16, 255)
+    def P(pts): return [(x * k, y * k) for x, y in pts]
+    def el(x0, y0, x1, y1, fill, outline=None, w=0): d.ellipse([x0 * k, y0 * k, x1 * k, y1 * k], fill=fill, outline=outline, width=int(w * k))
+    def poly(pts, fill, outline=None): d.polygon(P(pts), fill=fill, outline=outline)
+    def ln(pts, fill, w): d.line(P(pts), fill=fill, width=max(1, int(w * k)), joint="curve")
+    def rr(x0, y0, x1, y1, r, fill, outline=None, w=0): d.rounded_rectangle([x0 * k, y0 * k, x1 * k, y1 * k], radius=int(r * k), fill=fill, outline=outline, width=int(w * k))
+    def arc(x0, y0, x1, y1, a0, a1, fill, w): d.arc([x0 * k, y0 * k, x1 * k, y1 * k], a0, a1, fill=fill, width=int(w * k))
+    def feather(base, ang, length, width, body, tip, tipfrac=.28):
+        """One real feather (rounded vane, shaft, coloured tip). ang in radians, 0 = pointing right."""
+        bx, by = base; ca, sa = math.cos(ang), math.sin(ang)
+        def at(t, s): return (bx + ca * t * length - sa * s * width, by + sa * t * length + ca * s * width)
+        side = [at(t, math.sin(math.pi * t ** .75) ** .5) for t in [i / 10 for i in range(11)]]
+        other = [at(t, -math.sin(math.pi * t ** .75) ** .5 * .8) for t in [i / 10 for i in range(10, -1, -1)]]
+        poly(side + other, body)
+        tside = [p for t, p in zip([i / 10 for i in range(11)], side) if t >= 1 - tipfrac]
+        tother = [p for t, p in zip([i / 10 for i in range(10, -1, -1)], other) if t >= 1 - tipfrac]
+        poly(tside + tother, tip)
+        ln([at(0, 0), at(.9, 0)], (110, 26, 18, 255), 1.0)
+    if kind == "koujis_watch":  # the Order's sleek wristwatch, threat letter A on the screen
+        rr(36, 2, 64, 30, 4, (70, 46, 34, 255)); rr(36, 70, 64, 98, 4, (70, 46, 34, 255))
+        for y in (10, 18, 80, 88): ln([(40, y), (60, y)], (50, 32, 24, 255), 1.5)
+        rr(18, 20, 82, 80, 14, (60, 62, 70, 255), outline=(180, 184, 196, 255), w=3)
+        rr(26, 28, 74, 72, 8, (20, 40, 44, 255)); rr(28, 30, 72, 70, 7, (24, 70, 70, 255))
+        poly([(50, 34), (66, 66), (59, 66), (55.5, 57), (44.5, 57), (41, 66), (34, 66)], RED)
+        poly([(50, 44), (53.5, 52), (46.5, 52)], (24, 70, 70, 255))
+        rr(82, 44, 88, 56, 2, (180, 184, 196, 255))
+    elif kind == "cinder_charm":  # Dad's Coffee Mug: half-drunk, yellow "working late" sticky note
+        for i, x in enumerate((38, 52, 64)):
+            ln([(x, 30), (x - 4, 22), (x + 2, 14), (x - 2, 6)], (220, 220, 220, 150), 2.4)
+        el(72, 40, 96, 72, None, outline=(236, 226, 206, 255), w=6)
+        poly([(18, 34), (78, 34), (74, 92), (22, 92)], (236, 226, 206, 255))
+        el(18, 28, 78, 40, (236, 226, 206, 255)); el(22, 30, 74, 38, (92, 54, 30, 255))
+        poly([(60, 28), (66, 28), (63, 34)], (0, 0, 0, 0))  # the chip in the rim
+        poly([(58, 29), (67, 29), (63.5, 35)], (205, 192, 168, 255))
+        poly([(26, 52), (52, 48), (55, 74), (29, 78)], (250, 222, 80, 255))
+        ln([(31, 58), (49, 55.5)], (90, 80, 60, 255), 1.6); ln([(32, 64), (46, 62)], (90, 80, 60, 255), 1.6)
+        ln([(24, 88), (72, 88)], (205, 192, 168, 255), 2)
+    elif kind == "hawks_feather":  # one red feather with a gold tip, drifting down
+        feather((22, 88), -math.pi / 3.1, 84, 15, (196, 44, 32, 255), GOLD)
+        for t in (.35, .55):
+            x, y = 22 + math.cos(-math.pi / 3.1) * 84 * t, 88 + math.sin(-math.pi / 3.1) * 84 * t
+            ln([(x, y), (x + 11, y + 4)], (0, 0, 0, 0), 2.2)
+        ln([(14, 96), (24, 86)], (230, 210, 170, 255), 2.2)
+    elif kind == "heat_plate":  # Kouji's Barrier: a hex-pattern dome over the house
+        el(6, 76, 94, 96, (70, 90, 50, 255))
+        rr(30, 56, 70, 86, 2, (232, 216, 186, 255)); poly([(24, 58), (50, 36), (76, 58)], RED)
+        rr(45, 70, 55, 86, 1, (110, 70, 44, 255)); rr(33, 63, 41, 71, 1, (255, 220, 120, 255)); rr(59, 63, 67, 71, 1, (255, 220, 120, 255))
+        dome = Image.new("RGBA", im.size, (0, 0, 0, 0)); dd = ImageDraw.Draw(dome)
+        dd.pieslice([8 * k, 8 * k, 92 * k, 172 * k], 180, 360, fill=(255, 200, 90, 45))
+        for r_ in range(14):
+            for c_ in range(8):
+                cx_, cy_ = 4 + c_ * 13 + (6.5 if r_ % 2 else 0), 10 + r_ * 11
+                hexp = [(cx_ + 6 * math.cos(a), cy_ + 6 * math.sin(a)) for a in [i * math.pi / 3 + math.pi / 6 for i in range(6)]]
+                dd.line(P(hexp + hexp[:1]), fill=(255, 220, 120, 160), width=max(1, int(1.1 * k)))
+        mask = Image.new("L", im.size, 0); ImageDraw.Draw(mask).pieslice([8 * k, 8 * k, 92 * k, 172 * k], 180, 360, fill=255)
+        im.paste(Image.alpha_composite(im, dome), (0, 0), mask); d = ImageDraw.Draw(im)
+        arc(8, 8, 92, 172, 180, 360, GOLD, 3)
+    elif kind == "sitting_stone":  # Front Yard Grass: green tufts, one flower singed by a fireball
+        for i, (x, h, lean) in enumerate([(14, 46, -8), (24, 60, -4), (34, 50, 3), (46, 66, -2), (58, 54, 6), (70, 62, 2), (82, 48, 9), (90, 40, 4)]):
+            g = (70 + i * 9 % 40, 150 + i * 7 % 40, 60, 255)
+            poly([(x - 5, 94), (x + 5, 94), (x + lean, 94 - h)], g)
+        ln([(62, 92), (60, 40)], (60, 120, 50, 255), 3)
+        for a in range(6):
+            ang = a * math.pi / 3
+            col = (60, 40, 36, 255) if a in (0, 1) else (250, 236, 120, 255)
+            el(60 + math.cos(ang) * 8 - 6, 34 + math.sin(ang) * 8 - 6, 60 + math.cos(ang) * 8 + 6, 34 + math.sin(ang) * 8 + 6, col)
+        el(55, 29, 65, 39, ORANGE)
+        for (x, y, r_) in ((74, 22, 2.4), (80, 14, 1.6), (70, 12, 1.2)): el(x - r_, y - r_, x + r_, y + r_, (255, 150, 60, 230))
+    elif kind == "gem_fragment":  # Mini-Sunpo Shard: the purple shard, cracked
         _poly(d, k, [(50, 8), (84, 40), (62, 92), (30, 80), (16, 38)], (104, 62, 178, 255))
         _poly(d, k, [(50, 8), (84, 40), (50, 48)], (160, 112, 236, 255)); _poly(d, k, [(50, 48), (62, 92), (30, 80)], (64, 32, 116, 255))
         _poly(d, k, [(50, 8), (50, 48), (16, 38)], (214, 186, 255, 255))
-    elif kind == "shockwave_core":  # Burn: a fireball core with its shockwave rings
-        for r_, a_ in ((46, 70), (38, 120), (30, 170)):
-            d.ellipse([(50 - r_) * k, (50 - r_) * k, (50 + r_) * k, (50 + r_) * k], outline=(255, 120, 40, a_), width=int(3 * k))
-        el(28, 28, 72, 72, RED); el(34, 34, 66, 66, ORANGE); el(41, 41, 59, 59, HOT)
-    elif kind == "wings_of_living_fire":  # Flight: two red fire wings with gold tips
+        ln([(70, 28), (58, 44), (64, 54), (50, 70), (54, 82)], (245, 230, 255, 255), 2.2)
+        for (x, y, r_) in ((84, 14, 4), (14, 66, 3)):
+            poly([(x, y - r_ * 2), (x + r_ * .5, y - r_ * .5), (x + r_ * 2, y), (x + r_ * .5, y + r_ * .5), (x, y + r_ * 2), (x - r_ * .5, y + r_ * .5), (x - r_ * 2, y), (x - r_ * .5, y - r_ * .5)], (230, 210, 255, 255))
+    elif kind == "shockwave_core":  # Alpha's Cracked Gem: the Alpha's round mini-Sunpo gem, split, a shockwave ring around it
+        for r_, a_ in ((47, 90), (40, 150)):
+            d.ellipse([(50 - r_) * k, (50 - r_) * k, (50 + r_) * k, (50 + r_) * k], outline=(255, 130, 50, a_), width=int(3.5 * k))
+        hexo = [(50 + 30 * math.cos(a), 50 + 30 * math.sin(a)) for a in [i * math.pi / 4 + math.pi / 8 for i in range(8)]]
+        poly(hexo, (110, 60, 180, 255))
+        hexi = [(50 + 16 * math.cos(a), 50 + 16 * math.sin(a)) for a in [i * math.pi / 4 + math.pi / 8 for i in range(8)]]
+        poly(hexi, (176, 130, 240, 255))
+        for i in range(8):
+            ln([hexo[i], hexi[i]], (80, 40, 140, 255), 1.4)
+        poly([hexi[5], hexi[6], (50, 50)], (226, 206, 255, 255))
+        ln([(50, 18), (46, 34), (55, 46), (44, 60), (51, 82)], (30, 12, 40, 255), 3.4)
+        ln([(55, 46), (68, 50)], (30, 12, 40, 255), 2.2)
+    elif kind == "wings_of_living_fire":  # red FEATHERED wings, gold tips; the flames only stream off behind them
+        def flame_streak(x, y, length, lean, w_):
+            outer = [(x - w_, y), (x - w_ * .6 + lean * .3, y + length * .45), (x + lean, y + length), (x + w_ * .6 + lean * .5, y + length * .4), (x + w_, y)]
+            inner = [(x - w_ * .45, y), (x + lean * .6 - w_ * .2, y + length * .5), (x + lean * .8, y + length * .78), (x + w_ * .35 + lean * .4, y + length * .4), (x + w_ * .45, y)]
+            poly(outer, (240, 110, 30, 235)); poly(inner, (255, 214, 110, 245))
+        for (x, ln_, lean, w_) in ((32, 24, -8, 5), (42, 32, -4, 5.5), (50, 36, 0, 6), (58, 32, 4, 5.5), (68, 24, 8, 5)):
+            flame_streak(x, 60, ln_, lean, w_)
         for sx in (-1, 1):
-            pts = [(50, 56), (50 + sx * 10, 30), (50 + sx * 28, 14), (50 + sx * 44, 18), (50 + sx * 38, 34), (50 + sx * 44, 42), (50 + sx * 34, 54), (50 + sx * 38, 64), (50 + sx * 20, 66)]
-            _poly(d, k, pts, RED)
-            _poly(d, k, [(50 + sx * 28, 14), (50 + sx * 44, 18), (50 + sx * 38, 34)], GOLD)
-            _poly(d, k, [(50, 56), (50 + sx * 14, 36), (50 + sx * 26, 50), (50 + sx * 16, 60)], ORANGE)
-        el(44, 50, 56, 86, HOT)
-    elif kind == "instinct_flame":  # Intercept: a flame shield burning a bullet out of the air
-        _poly(d, k, [(50, 10), (82, 24), (78, 60), (50, 90), (22, 60), (18, 24)], RED)
-        _poly(d, k, [(50, 20), (72, 30), (69, 58), (50, 80), (31, 58), (28, 30)], ORANGE)
-        _poly(d, k, [(50, 34), (60, 52), (50, 70), (40, 52)], HOT)
-        d.rounded_rectangle([4 * k, 44 * k, 22 * k, 54 * k], radius=int(5 * k), fill=(110, 110, 118, 255))
-        d.line([(22 * k, 49 * k), (34 * k, 49 * k)], fill=(255, 220, 140, 200), width=int(3 * k))
-    elif kind == "five_hour_candle":  # Simmer: a short candle with a calm flame
-        d.rounded_rectangle([34 * k, 44 * k, 66 * k, 88 * k], radius=int(4 * k), fill=(245, 232, 205, 255))
-        d.rectangle([34 * k, 44 * k, 66 * k, 50 * k], fill=(225, 205, 170, 255))
-        el(26, 84, 74, 94, (120, 90, 60, 255))
-        d.line([(50 * k, 44 * k), (50 * k, 36 * k)], fill=DARK, width=int(2 * k))
-        _poly(d, k, [(50, 8), (60, 28), (50, 38), (40, 28)], ORANGE); _poly(d, k, [(50, 18), (55, 29), (50, 35), (45, 29)], HOT)
-    elif kind == "anomaly_tracker":  # Threat: Kouji's Watch face showing a threat dial
-        el(14, 14, 86, 86, GOLD); el(20, 20, 80, 80, (40, 28, 24, 255)); el(24, 24, 76, 76, (30, 34, 40, 255))
-        for i, col in enumerate(((120, 200, 120, 255), (230, 210, 90, 255), ORANGE, RED)):
-            a0 = 200 + i * 35
-            d.arc([30 * k, 30 * k, 70 * k, 70 * k], a0, a0 + 32, fill=col, width=int(6 * k))
-        d.line([(50 * k, 50 * k), (64 * k, 36 * k)], fill=(250, 240, 215, 255), width=int(3 * k)); el(46, 46, 54, 54, RED)
-        d.rectangle([44 * k, 4 * k, 56 * k, 14 * k], fill=GOLD)
+            sh, wr = (50 + sx * 5, 56), (50 + sx * 24, 30)
+            for j in range(7):                       # long flight feathers hanging off the arm, longest at the wrist
+                t = j / 6
+                rx, ry = sh[0] + (wr[0] - sh[0]) * t, sh[1] + (wr[1] - sh[1]) * t
+                ang = math.radians(35 - 85 * t)      # from down-out at the shoulder to up-out at the wrist (right wing)
+                if sx < 0: ang = math.pi - ang
+                feather((rx, ry), ang, 17 + 15 * t, 5.6, (178 + j * 8, 34 + j * 5, 28, 255), GOLD, tipfrac=.3)
+            poly([sh, (wr[0] - sx * 2, wr[1] - 4), (wr[0] + sx * 4, wr[1] + 2), (sh[0] + sx * 18, sh[1] + 2), (sh[0], sh[1] + 6)], (150, 28, 22, 255))
+            for j in range(4):                       # small covert feathers along the arm
+                t = .15 + j * .22
+                cx_, cy_ = sh[0] + (wr[0] - sh[0]) * t, sh[1] + (wr[1] - sh[1]) * t + 4
+                el(cx_ - 5, cy_ - 4, cx_ + 5, cy_ + 5, (196, 48, 34, 255))
+        el(44, 48, 56, 62, (120, 22, 18, 255))
+    elif kind == "instinct_flame":  # Melted Bullet: a bullet whose tip has melted and is dripping
+        rr(36, 50, 64, 92, 3, (200, 150, 60, 255)); rr(34, 86, 66, 94, 2, (170, 120, 46, 255))
+        ln([(42, 54), (42, 84)], (240, 200, 110, 255), 2.2)
+        poly([(36, 52), (64, 52), (66, 40), (60, 30), (54, 26), (46, 28), (40, 34), (34, 42)], (150, 154, 164, 255))
+        poly([(46, 28), (54, 26), (60, 30), (62, 22), (58, 14), (52, 18)], (255, 150, 60, 255))
+        el(51, 12, 59, 20, HOT)
+        for (x, y0, y1) in ((38, 50, 62), (63, 48, 58), (49, 52, 66)):
+            ln([(x, y0), (x, y1)], (150, 154, 164, 255), 3); el(x - 2.2, y1 - 2, x + 2.2, y1 + 2.6, (150, 154, 164, 255))
+    elif kind == "five_hour_candle":  # 7 AM Sharp: the alarm clock, dented from the slap, hands at seven
+        ln([(28, 86), (20, 96)], INK, 4); ln([(72, 86), (80, 96)], INK, 4)
+        el(10, 8, 38, 34, RED, outline=INK, w=2); el(62, 8, 90, 34, RED, outline=INK, w=2)
+        ln([(40, 10), (60, 10)], INK, 3); ln([(50, 10), (50, 18)], INK, 3)
+        poly([(70, 10), (78, 14), (74, 6)], (0, 0, 0, 0)); poly([(68, 9), (76, 13), (73, 6)], (140, 24, 18, 255))
+        el(12, 18, 88, 94, RED, outline=INK, w=2.5); el(20, 26, 80, 86, (250, 240, 215, 255))
+        for i in range(12):
+            a = i * math.pi / 6
+            ln([(50 + math.cos(a) * 25, 56 + math.sin(a) * 25), (50 + math.cos(a) * 28, 56 + math.sin(a) * 28)], INK, 2)
+        a7 = math.radians(90 + 60); ln([(50, 56), (50 + math.cos(a7) * 16, 56 + math.sin(a7) * 16)], INK, 4)
+        ln([(50, 56), (50, 33)], INK, 3); el(47, 53, 53, 59, RED)
+        for (x0, y0, x1, y1) in ((4, 4, 10, 12), (92, 4, 86, 12), (50, -2, 50, 4)): ln([(x0, y0), (x1, y1)], (255, 210, 90, 255), 2.4)
+    elif kind == "anomaly_tracker":  # Shattered Watch: cracked face, glass flying off, fire talon marks across it
+        rr(36, 2, 64, 26, 4, (70, 46, 34, 255)); rr(36, 74, 64, 98, 4, (70, 46, 34, 255))
+        rr(18, 20, 82, 80, 14, (60, 62, 70, 255), outline=(180, 184, 196, 255), w=3)
+        rr(26, 28, 74, 72, 8, (16, 24, 28, 255))
+        for pts in ([(50, 50), (34, 30)], [(50, 50), (72, 36)], [(50, 50), (30, 64)], [(50, 50), (62, 70)], [(42, 40), (36, 46)], [(60, 42), (66, 50)]):
+            ln(pts, (200, 230, 230, 255), 1.6)
+        for (x, y, s_) in ((86, 18, 5), (92, 30, 3.5), (10, 76, 4)):
+            poly([(x, y - s_), (x + s_, y + s_ * .4), (x - s_ * .6, y + s_)], (200, 230, 240, 220))
+        for off in (-12, 0, 12):
+            poly([(28 + off, 22), (32 + off, 22), (78 + off - 6, 80), (74 + off - 6, 80)], ORANGE)
+            ln([(30 + off, 24), (75 + off - 6, 78)], (255, 230, 150, 255), 1.4)
     return im.filter(ImageFilter.GaussianBlur(S * 0.4)).resize((size, size), Image.LANCZOS)
 
 
@@ -1732,8 +1818,27 @@ def make_boss_relics(sheet=None):
         out.save(sheet)
 
 
+def make_relics(sheet=None, save=True):
+    """Only the 11 reworked relic icons (--relics <sheet>); never touches card or potion art."""
+    tiles = []
+    for r in RELIC_ART + BOSS_RELIC_ART:
+        small = _icon(r, 94); big = _icon(r, 256)
+        if save:
+            small.save(os.path.join(ROOT, "relics", r + ".png")); big.save(os.path.join(ROOT, "relics", "big", r + ".png"))
+            _outline(small).save(os.path.join(ROOT, "relics", r + "_outline.png"))
+        tiles.append((r, big, small))
+    if sheet:
+        W = 256; cols = 6; out = Image.new("RGBA", (cols * (W + 10) + 10, 2 * (W + 130) + 10), (24, 24, 28, 255)); d = ImageDraw.Draw(out)
+        for i, (label, t, sm) in enumerate(tiles):
+            x, y = 10 + (i % cols) * (W + 10), 10 + (i // cols) * (W + 130)
+            out.paste(t, (x, y), t); out.paste(sm, (x + 80, y + W + 6), sm); d.text((x, y + W + 106), label, fill=(240, 230, 220, 255))
+        out.convert("RGB").save(sheet)
+
+
 def main():
     sheet = None
+    if "--relics" in sys.argv:
+        make_relics(sys.argv[sys.argv.index("--relics") + 1], save="--preview" not in sys.argv); return
     if "--sheet" in sys.argv:
         sheet = sys.argv[sys.argv.index("--sheet") + 1]
     if "--boss-relics" in sys.argv:

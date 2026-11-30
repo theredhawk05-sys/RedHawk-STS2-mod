@@ -192,3 +192,19 @@ That path is: out 0.1-0.3 s (ground leap / flat in the air / dive rises then dro
 Sync: `RedHawkVfx.SpawnAndWaitForImpact` waits `ChargeRules.SpawnDelay`, so the card VFX hit lands on contact; `RedHawk.AttackAnimDelay` uses `ChargeRules.AttackDelay` during a charge.
 VFX height: `FlightHover` now also lifts the creature's CenterPos marker (`Visuals.VfxSpawnPosition`). Every effect spawned on him (mod card VFX, the game's hit sparks and power VFX) sits at his flying body.
 Open questions: multi-hit Talon Flurry may still be hitting as he leaves (hold is fixed at 0.2 s); the flight shadow and dust stay at his home spot during the dash.
+
+## 6t. Relic rework (2026-11-30, implemented, needs in-game verification)
+All 11 non-starter relics redone as book objects (names, effects, icons), approved by the user. Starters (Ashes / Embers of the Master) untouched. Class names and keys did NOT change, so saves and Mod Unlocks keep working.
+Rules in `Logic/ItemRules.cs`, tests first in `ItemRulesTests.cs` (871 pass). Loc in `gen_loc.py` RELICS + `relics.json` (applied to relics.json only, not a full gen_loc run). Icons: `python tools/gen_art.py --relics <sheet>` (only the 11 relic icons; `--preview` = sheet only, no save).
+- **Kouji's Watch** (`koujis_watch`, Unc, Threat): turn 1 marks the highest-Threat enemy; turn start with a Threat A enemy = +1 Energy (was B+).
+- **Dad's Coffee Mug** (`cinder_charm`, Com): turn 3 = +1 Energy, draw 1 ("working late"). Icon: half-drunk mug, yellow sticky note.
+- **Hawk's Feather** (`hawks_feather`, Com, Flight): first hit each combat that spends your last Flight gives 2 Flight back (`FlightPower` calls `HawksFeather.Catch`).
+- **Kouji's Barrier** (`heat_plate`, Unc, Intercept): turn 1 = 1 Intercept; each caught hit = 2 Block (`FireInterceptPower` calls `OnCatch`). Icon: hex dome over the house.
+- **Front Yard Grass** (`sitting_stone`, Unc): end of turn with 2 or fewer cards played = 7 Block ("sit still").
+- **Mini-Sunpo Shard** (`gem_fragment`, Rare): an enemy that was a Weak Spot BEFORE the killing hit dies = heal 3 + 1 Energy next turn (snapshot in `BeforeDamageReceived`, since a dead enemy is always under the HP line). Purple shard, now cracked.
+- Boss **Alpha's Cracked Gem** (`shockwave_core`, Burn): Burn you apply gives every other enemy half (rounded down); re-entry guarded. The +50% Burn tick and the death spread are gone (`BurnPower` no longer reads it).
+- Boss **Wings of Living Fire** (`wings_of_living_fire`, Flight): 2 Flight at combat start; end of turn ALL enemies get Burn = Flight (max 5). Canon: his wings are real red feathers with gold tips, NOT fire; "wings of living fire" is the flames streaming off him. Icon: feathered wings, flame trails below.
+- Boss **Melted Bullet** (`instinct_flame`, Intercept): first caught hit each turn deals 0 (multiplier 0 in `FireInterceptPower`); each caught attacker gets 3 Burn. Intercept now always fades after the enemy turn (old "lose only 1" removed).
+- Boss **7 AM Sharp** (`five_hour_candle`, Simmer): draw 2 more on turn 1; Simmer growth x2. Icon: dented alarm clock at seven.
+- Boss **Shattered Watch** (`anomaly_tracker`, Threat): Weak Spot at 50%; +2 Flight the first time each enemy is a Weak Spot (checked on turn start, enemy damage, Burn/Mark changes). Turn-start Block removed.
+Risks to check: a 0-damage hit may skip `AfterDamageReceived` (Melted Bullet would then not use the stack or apply Burn); intent previews can show 0 while the bullet is ready; Hawk's Feather re-takeoff after the heavy hurt.

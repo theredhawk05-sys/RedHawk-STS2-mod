@@ -128,18 +128,19 @@ merge("powers.json", p)
 
 # ITEMS_V1: relics and potions (batch 6)
 RELICS = {
- "KoujisWatch": ("Kouji's Watch", "At the start of your turn, if an enemy is Threat {Tier} (A) or higher, gain 1 Energy.", "It ticks faster when something dangerous is near."),
- "CinderCharm": ("Cinder Charm", "On the first turn of each combat, apply {Burn} Burn to ALL enemies.", "A bead of ash that never quite goes cold."),
- "HawksFeather": ("Hawk's Feather", "At the start of your turn, if you have no Flight, gain {Flight} Flight.", "Light enough to carry a whole bird."),
- "HeatPlate": ("Heat Plate", "On the first turn of each combat, gain {Intercept} Intercept.", "Scorched on one side, from the day a bullet found it."),
- "SittingStone": ("Sitting Stone", "At the end of your turn, gain {PerCard} Block for each card in your hand (max {Max}).", "Five hours is not so long."),
- "GemFragment": ("Gem Fragment", "Whenever an enemy dies with 5 or more Burn, heal {Heal} HP.", "A chip off something that was cracked once, on purpose."),
+ # reworked 2026-11-30 (CARD_ROADMAP 6x): book objects. Keys (class names) unchanged so saves and Mod Unlocks keep working.
+ "KoujisWatch": ("Kouji's Watch", "On the first turn of each combat, mark the most dangerous enemy as a Weak Spot.\nAt the start of your turn, if an enemy is Threat A, gain 1 Energy.", "F-tier: a five-year-old could beat it. A-tier: the entire universe is doomed."),
+ "CinderCharm": ("Dad's Coffee Mug", "On turn {Turn} of each combat, gain {Energy:diff()} Energy and draw {Cards:diff()} {Cards:plural:card|cards}.", "Half-drunk. A yellow sticky note on the side: \"working late.\""),
+ "HawksFeather": ("Hawk's Feather", "The first time each combat a hit spends your last Flight, gain {Flight} Flight.", "Red, with a gold tip. Fell off mid-flight. He's pretending that didn't hurt."),
+ "HeatPlate": ("Kouji's Barrier", "On the first turn of each combat, gain {Intercept} Intercept.\nWhenever Intercept catches a hit, gain {Block} Block.", "Set up around the house and the base. The villains STILL haven't figured out how to break it."),
+ "SittingStone": ("Front Yard Grass", "At the end of your turn, if you played {Cards} or fewer cards this turn, gain {Block} Block.", "Sit still. Five hours. One fireball singed a flower. Koya didn't move."),
+ "GemFragment": ("Mini-Sunpo Shard", "Whenever an enemy that was a Weak Spot dies, heal {Heal} HP and gain {Energy:diff()} Energy next turn.", "Punched out of a shadow wolf's chest. Still pulsing. Gross."),
  # boss relics (Rare, one per build)
- "ShockwaveCore": ("Shockwave Core", "Burn deals {Bonus}% more damage. Whenever an enemy dies with Burn, ALL other enemies gain that much Burn.", "What is left when a fireball learns to be a shockwave."),
- "WingsOfLivingFire": ("Wings of Living Fire", "Whenever you gain Flight, gain {Bonus} more. At the start of your turn, if you have {Flight} or more Flight, gain 1 Energy.", "They burn brighter when he means it."),
- "InstinctFlame": ("Instinct Flame", "After each enemy turn, Intercept loses only 1 stack instead of half. Whenever Intercept stops a hit, deal {Damage} damage to the attacker.", "He never decided to stop the bullet. The fire did."),
- "FiveHourCandle": ("Five-Hour Candle", "Simmer cards grow twice as much each turn. The first Simmer card you play each turn draws {Cards} {Cards:plural:card|cards}.", "Lit at the start of the lesson. Still burning. He is still fidgeting."),
- "AnomalyTracker": ("Anomaly Tracker", "Enemies are a Weak Spot at {Percent}% HP or less. At the start of your turn, gain {PerTier} Block per Threat tier of the most dangerous enemy (max {Max}).", "Kouji's Watch, with every setting finally switched on."),
+ "ShockwaveCore": ("Alpha's Cracked Gem", "Whenever you apply Burn to an enemy, ALL other enemies gain half that much Burn.", "The Alpha's gem broke. Every zombie in the street turned to look at him."),
+ "WingsOfLivingFire": ("Wings of Living Fire", "At the start of each combat, gain {Flight} Flight.\nAt the end of your turn, apply Burn equal to your Flight (max {Max}) to ALL enemies.", "Red feathers, gold tips. The fire just follows him. The hero of wings and fire."),
+ "InstinctFlame": ("Melted Bullet", "The first hit Intercept catches each turn deals 0 damage instead of half.\nWhenever Intercept catches a hit, apply {Burn} Burn to the attacker.", "BANG! He crossed his arms and shut his eyes. The bullet never reached him."),
+ "FiveHourCandle": ("7 AM Sharp", "On the first turn of each combat, draw {Cards} more {Cards:plural:card|cards}.\nSimmer cards grow twice as much each turn.", "\"But I have school—\"\n\"No buts. Seven.\""),
+ "AnomalyTracker": ("Shattered Watch", "Enemies are a Weak Spot at {Percent}% HP or less.\nThe first time each enemy becomes a Weak Spot, gain {Flight} Flight.", "It shattered on a wolf's jaw. Then the talons came, and he was already behind it."),
 }
 POTIONS = {
  "FlameTonic": ("Flame Tonic", "Apply {Burn} Burn to ALL enemies."),

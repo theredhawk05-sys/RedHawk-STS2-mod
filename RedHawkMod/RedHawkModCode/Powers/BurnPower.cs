@@ -41,8 +41,7 @@ public sealed class BurnPower : RedHawkModPower
         Flash();
         RedHawkVfx.Spawn(VfxKind.BurnTick, Owner, Owner);
         Audio.RedHawkSfx.Play(RedSfx.Burn);
-        bool core = combatState.GetOpponentsOf(Owner).Any(c => RedHawkModRelic.Held<ShockwaveCore>(c) != null);
-        await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), Owner, ItemRules.ShockwaveTick(damage, core), ValueProp.Unblockable | ValueProp.Unpowered, null, null);
+        await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), Owner, damage, ValueProp.Unblockable | ValueProp.Unpowered, null, null);
         bool blazing = BurnRules.IsBlazing(Amount);
         // damage is the stack count at tick time, so this is how many stacks fade (the power goes away at 0)
         for (int drop = damage - next; drop > 0 && Owner.IsAlive; drop--) await PowerCmd.Decrement(this);

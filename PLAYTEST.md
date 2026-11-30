@@ -66,8 +66,19 @@ Tip: a few runs cover most of this. Pick the build the cards push you into and n
 
 ## H. Relics and potions
 - [ ] Relics/potions appear in RedHawk rewards and shops
-- [ ] Cinder Charm (3 Burn all, turn 1), Heat Plate (2 Intercept, turn 1), Hawk's Feather (+1 Flight if none)
-- [ ] Kouji's Watch (+1 Energy when an enemy is tier B+), Sitting Stone (end-turn block per card in hand), Gem Fragment (heal 3 on Burn 5+ kill)
+Relics reworked 2026-11-30 (CARD_ROADMAP 6t): check the new names, text, icons and effects.
+- [ ] Kouji's Watch: turn 1 marks the highest-Threat enemy (Weak Spot Mark); +1 Energy at turn start only while an enemy is Threat A
+- [ ] Dad's Coffee Mug: on turn 3 only, +1 Energy and draw 1
+- [ ] Hawk's Feather: the first hit each combat that takes your LAST Flight gives 2 Flight back (heavy hurt, then he takes off again cleanly); never twice in one fight
+- [ ] Kouji's Barrier: 1 Intercept on turn 1; +2 Block every time Intercept catches a hit
+- [ ] Front Yard Grass: 7 Block at end of turn after playing 0-2 cards; nothing after 3+
+- [ ] Mini-Sunpo Shard: killing an enemy that was a Weak Spot (low HP / Burn 5+ / marked) heals 3 and gives +1 Energy next turn; a one-shot on a healthy enemy does nothing
+- [ ] Boss: Alpha's Cracked Gem: Burn you apply also gives every other enemy half (no endless loop; Burn ticks and Blazing spread don't trigger it)
+- [ ] Boss: Wings of Living Fire: 2 Flight at combat start; end of turn, ALL enemies get Burn = your Flight (max 5). Icon shows feathered wings with flames trailing
+- [ ] Boss: Melted Bullet: the first hit Intercept catches each turn deals 0 (check the hit still counts as caught, gives Burn and uses a stack); the second is only halved; every caught attacker gets 3 Burn. Enemy intent numbers may show 0 while it's ready (note it)
+- [ ] Boss: 7 AM Sharp: draw 2 more on turn 1; Simmer cards grow double
+- [ ] Boss: Shattered Watch: Weak Spot at 50% HP; +2 Flight the first time each enemy becomes a Weak Spot (damage, Burn 5+, or mark), once per enemy per fight
+- [ ] Mod Unlocks screen shows the new icons for these relics
 - [ ] Potion art + outlines show; Scout's Drop / Phoenix Ash text renders
 
 ## I. Run end and unlocks

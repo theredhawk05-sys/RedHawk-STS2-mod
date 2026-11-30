@@ -1,31 +1,36 @@
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.Rooms;
 using RedHawkMod.RedHawkModCode.Logic;
 using RedHawkMod.RedHawkModCode.Powers;
-using RedHawkMod.RedHawkModCode.Threat;
 
 namespace RedHawkMod.RedHawkModCode.Relics;
 
-/// <summary>Flight: at turn start, gain Flight if you have none.</summary>
+/// <summary>Hawk's Feather (Flight): the first time each combat a hit spends your last Flight, gain Flight back (FlightPower calls it).</summary>
 public sealed class HawksFeather : RedHawkModRelic
 {
     public override RelicRarity Rarity => RelicRarity.Common;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Flight", 1m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Flight", 2m)];
 
-    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    private bool _used;
+
+    public override Task AfterRoomEntered(AbstractRoom room)
     {
-        if (player != Owner) return;
-        int gain = FlightRules.TailwindGain(Owner.Creature.GetPowerAmount<FlightPower>(), (int)DynamicVars["Flight"].BaseValue);
-        if (gain <= 0) return;
+        if (room is CombatRoom) _used = false;
+        return Task.CompletedTask;
+    }
+
+    /// <summary>True when the hit about to spend Flight takes the last stack and the feather is still unused.</summary>
+    public bool WillCatch(int flightBeforeHit) => ItemRules.FeatherCatches(flightBeforeHit, _used);
+
+    public async Task Catch(PlayerChoiceContext choiceContext)
+    {
+        if (_used) return;
+        _used = true;
         Flash();
-        await PowerCmd.Apply<FlightPower>(choiceContext, Owner.Creature, gain, Owner.Creature, null);
+        await PowerCmd.Apply<FlightPower>(choiceContext, Owner.Creature, DynamicVars["Flight"].BaseValue, Owner.Creature, null);
     }
 }
